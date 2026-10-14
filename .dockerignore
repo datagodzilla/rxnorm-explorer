@@ -1,0 +1,12 @@
+.git
+.github
+.claude
+node_modules
+test
+tools
+rxnorm
+*.zip
+*.log
+.DS_Store
+*.md
+!README.md

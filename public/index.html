@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>RxNorm Explorer</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Controls">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">Rx</span>
+        <h1>RxNorm Explorer<span>from any drug code to its ingredient</span></h1>
+      </div>
+      <p class="lede" id="lede">Pick a term type to see how a concept of that type leads to its ingredient.</p>
+
+      <label class="field" for="tty">Term type</label>
+      <select id="tty" aria-describedby="tty-help"></select>
+      <p id="tty-help" class="help"></p>
+
+      <fieldset class="field only-paths">
+        <legend>Routes shown</legend>
+        <label class="choice"><input type="radio" name="mode" value="default" checked> RxNav default path</label>
+        <label class="choice"><input type="radio" name="mode" value="all"> All routes toward the ingredient</label>
+      </fieldset>
+
+      <section class="only-paths" aria-labelledby="steps-title">
+        <h2 id="steps-title">Steps on the default path</h2>
+        <ol id="steps" class="steps"></ol>
+      </section>
+
+      <section class="only-paths" aria-labelledby="example-title">
+        <h2 id="example-title">A real example</h2>
+        <ol id="example" class="example"></ol>
+      </section>
+
+      <section id="routes-section" class="only-paths" aria-labelledby="routes-title" hidden>
+        <h2 id="routes-title">Routes</h2>
+        <ul id="routes" class="routes"></ul>
+      </section>
+
+      <button id="download" class="only-paths" type="button">Download graph as SVG</button>
+
+      <section aria-labelledby="legend-title">
+        <h2 id="legend-title">Reading the graph</h2>
+        <ul class="legend">
+          <li><span class="swatch line strong"></span> Step on RxNav's default path</li>
+          <li><span class="swatch line"></span> Step on another route</li>
+          <li><span class="swatch ring start"></span> The term type you picked</li>
+          <li><span class="swatch ring target"></span> The ingredient</li>
+        </ul>
+        <p class="help">Each arrow reads subject, relationship, object. In the <code>rxnrel</code> table the subject is <code>rxcui2</code> and the object is <code>rxcui1</code>.</p>
+      </section>
+    </aside>
+
+    <main>
+      <div class="tabs" role="tablist" aria-label="Views">
+        <button type="button" role="tab" id="tab-paths" aria-controls="panel-paths" aria-selected="true"><span class="dot" aria-hidden="true"></span>Term types<small>how each type reaches the ingredient</small></button>
+        <button type="button" role="tab" id="tab-drugs" aria-controls="panel-drugs" aria-selected="false" tabindex="-1"><span class="dot" aria-hidden="true"></span>Drug types<small>one drug, walked to its ingredient</small></button>
+        <button type="button" role="tab" id="tab-rxnav" aria-controls="panel-rxnav" aria-selected="false" tabindex="-1"><span class="dot" aria-hidden="true"></span>RxNav search<small>everything related to a drug</small></button>
+      </div>
+
+      <section id="panel-paths" role="tabpanel" aria-labelledby="tab-paths">
+        <header class="summary">
+          <h2 id="headline">Loading…</h2>
+          <p id="subline"></p>
+        </header>
+        <div id="stage" class="stage" role="img" aria-labelledby="headline"></div>
+        <div id="notice" class="notice" hidden></div>
+      </section>
+
+      <section id="panel-drugs" role="tabpanel" aria-labelledby="tab-drugs" hidden>
+        <form id="dt-form" class="search">
+          <div class="control grow">
+            <label for="dt-name">Drug name, part of it, or an RXCUI</label>
+            <input id="dt-name" type="search" autocomplete="off" spellcheck="false" placeholder="for example: Jardiance, metformin 500 tablet, 861025">
+          </div>
+          <button type="submit">Find</button>
+        </form>
+        <p id="dt-status" class="status" role="status"></p>
+        <div id="dt-results" class="results" hidden></div>
+        <div id="dt-picked" class="picked" hidden></div>
+        <header class="summary">
+          <h2 id="dt-headline">Find a drug to draw its path</h2>
+          <p id="dt-subline">Type a drug's name. Its term type and RXCUI are worked out for you; if several concepts match, tick the one you mean.</p>
+        </header>
+        <div id="dt-stage" class="stage" role="img" aria-labelledby="dt-headline"></div>
+        <div class="sqlbar">
+          <button id="dt-sql-button" class="secondary" type="button" disabled>Generate SQL query</button>
+        </div>
+        <div id="dt-sql-box" class="sqlbox" hidden>
+          <div class="sqlhead">
+            <span>RxNorm query for this graph</span>
+            <button id="dt-copy" class="secondary small" type="button">Copy</button>
+          </div>
+          <pre id="dt-sql" tabindex="0"></pre>
+        </div>
+      </section>
+
+      <section id="panel-rxnav" role="tabpanel" aria-labelledby="tab-rxnav" hidden>
+        <form id="rn-form" class="search">
+          <div class="control grow">
+            <label for="rn-q">Drug name or RXCUI</label>
+            <input id="rn-q" type="search" autocomplete="off" spellcheck="false" placeholder="for example: metformin, Jardiance, 860975">
+          </div>
+          <label class="choice inline"><input type="checkbox" id="rn-obsolete"> Include obsolete concepts</label>
+          <button type="submit">Search</button>
+        </form>
+        <p id="rn-status" class="status" role="status"></p>
+        <ul id="rn-matches" class="matches" aria-label="Matching concepts"></ul>
+        <div id="rn-concept" class="concept" hidden></div>
+        <div id="rn-grid" class="rxgrid"></div>
+      </section>
+
+      <footer id="footer"></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script src="tabs.js"></script>
+</body>
+</html>

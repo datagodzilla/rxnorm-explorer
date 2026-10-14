@@ -1,0 +1,68 @@
+# RxNorm Explorer, the whole bundle: Postgres, a one-shot loader and the web app.
+#
+#   docker compose up -d        then open http://127.0.0.1:4173
+#
+# No download is needed: the image carries NLM's RxNorm Current Prescribable Content, which
+# NLM publishes in the public domain. The first start loads it, which takes a minute or two;
+# the Term types tab works at once, and the other two tabs work when
+# "docker compose logs loader" says "done".
+#
+# To use the licensed full release instead (it adds obsolete and non-prescribable concepts),
+# download RxNorm_full_MMDDYYYY.zip from NLM with your UMLS account, put it in ./rxnorm next
+# to this file and run: docker compose up loader. A zip in ./rxnorm always takes precedence.
+#
+# Postgres is reachable only by the other two containers: no port is published to the host.
+# The passwords below are defaults for that private network; set your own in a .env file
+# next to this one (POSTGRES_PASSWORD=..., RXNORM_READER_PASSWORD=...) if you prefer.
+
+name: rxnorm-explorer
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: rxnorm
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rxnorm-explorer-admin}
+    volumes:
+      - rxnorm-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d rxnorm"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  loader:
+    image: ghcr.io/datagodzilla/rxnorm-explorer:${RXNORM_EXPLORER_TAG:-latest}
+    build: .
+    command: ["sh", "/app/docker/load_rxnorm.sh"]
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGDATABASE: rxnorm
+      PGPASSWORD: ${POSTGRES_PASSWORD:-rxnorm-explorer-admin}
+      RXNORM_READER_PASSWORD: ${RXNORM_READER_PASSWORD:-rxnorm-explorer-reader}
+      RXNORM_RELOAD: ${RXNORM_RELOAD:-0}
+    volumes:
+      - ./rxnorm:/rxnorm:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    image: ghcr.io/datagodzilla/rxnorm-explorer:${RXNORM_EXPLORER_TAG:-latest}
+    build: .
+    environment:
+      RXNORM_APP_DB_URL: postgresql://rxnorm_reader@db:5432/rxnorm
+      PGPASSWORD: ${RXNORM_READER_PASSWORD:-rxnorm-explorer-reader}
+    ports:
+      - "127.0.0.1:${PORT:-4173}:4173"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  rxnorm-data:

@@ -1,0 +1,103 @@
+# Test the app, then build the Docker image for Intel and Apple Silicon and publish it to
+# the GitHub Container Registry as ghcr.io/<owner>/rxnorm-explorer.
+#
+# Each build bundles NLM's newest RxNorm Current Prescribable Content (public domain), found
+# on NLM's RxNorm files page, and tags the image with its release date.
+#
+#   push to main      -> tags :latest, :rxnorm-YYYY-MM-DD and :sha-<short sha>
+#   monthly schedule  -> the same, picking up NLM's new release (NLM publishes on the first
+#                        Monday of the month; the job runs on the 8th)
+#   push tag v1.2.3   -> tags :1.2.3 and :1.2 as well, and a GitHub release with the
+#                        docker-compose.yml attached for direct download
+#   pull request      -> tests and a build, nothing published
+
+name: docker-publish
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 8 * *"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Check the loader script's syntax
+        run: sh -n docker/load_rxnorm.sh
+
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find NLM's newest prescribable release
+        id: rxnorm
+        run: |
+          file="$(curl -fsS https://www.nlm.nih.gov/research/umls/rxnorm/docs/rxnormfiles.html \
+            | grep -oE 'RxNorm_full_prescribe_[0-9]{8}\.zip' | sort -u \
+            | awk '{d=substr($0,23,8); print substr(d,5,4) substr(d,1,4), $0}' | sort | tail -n 1 | cut -d' ' -f2)"
+          test -n "$file" || { echo "No prescribable release found on NLM's page" >&2; exit 1; }
+          d="${file#RxNorm_full_prescribe_}"; d="${d%.zip}"
+          echo "file=$file" >> "$GITHUB_OUTPUT"
+          echo "date=${d:4:4}-${d:0:2}-${d:2:2}" >> "$GITHUB_OUTPUT"
+          echo "Bundling $file"
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        if: github.event_name != 'pull_request'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/rxnorm-explorer
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=rxnorm-${{ steps.rxnorm.outputs.date }},enable={{is_default_branch}}
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=sha
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          build-args: |
+            RXNORM_PRESCRIBE_FILE=${{ steps.rxnorm.outputs.file }}
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  release:
+    needs: image
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish a release with the compose file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" docker-compose.yml \
+            --title "RxNorm Explorer $GITHUB_REF_NAME" \
+            --notes "Image: ghcr.io/${{ github.repository_owner }}/rxnorm-explorer:${GITHUB_REF_NAME#v}. Download docker-compose.yml, put NLM's RxNorm_full_MMDDYYYY.zip in ./rxnorm next to it, and run: docker compose up -d"

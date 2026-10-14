@@ -1,0 +1,3077 @@
+{
+ "release": "RxNorm_full_10052026.zip",
+ "paths_source": "https://lhncbc.nlm.nih.gov/RxNav/applications/RxNavViews.html",
+ "paths_fetched": "2026-10-12",
+ "nodes": [
+  {
+   "tty": "IN",
+   "short": "Ingredient",
+   "meaning": "Ingredient",
+   "concepts": 14710,
+   "active": 14710,
+   "omop_class": "Ingredient",
+   "colour": "#F4C542"
+  },
+  {
+   "tty": "PIN",
+   "short": "Precise ingredient",
+   "meaning": "Precise ingredient (a salt or ester of an ingredient)",
+   "concepts": 3684,
+   "active": 3684,
+   "omop_class": "Precise Ingredient",
+   "colour": "#F7A072"
+  },
+  {
+   "tty": "MIN",
+   "short": "Multiple ingredients",
+   "meaning": "Multiple ingredients (a fixed combination)",
+   "concepts": 3847,
+   "active": 3847,
+   "omop_class": "Multiple Ingredients",
+   "colour": "#EDDEA4"
+  },
+  {
+   "tty": "BN",
+   "short": "Brand name",
+   "meaning": "Brand name",
+   "concepts": 11955,
+   "active": 5120,
+   "omop_class": "Brand Name",
+   "colour": "#C9A0DC"
+  },
+  {
+   "tty": "SCDC",
+   "short": "Clinical drug component",
+   "meaning": "Clinical drug component (ingredient + strength)",
+   "concepts": 28449,
+   "active": 14419,
+   "omop_class": "Clinical Drug Comp",
+   "colour": "#A8D0E6"
+  },
+  {
+   "tty": "SBDC",
+   "short": "Branded drug component",
+   "meaning": "Branded drug component (ingredient + strength + brand)",
+   "concepts": 19620,
+   "active": 8542,
+   "omop_class": "Branded Drug Comp",
+   "colour": "#D5B8E8"
+  },
+  {
+   "tty": "SCDF",
+   "short": "Clinical dose form",
+   "meaning": "Clinical dose form (ingredient + dose form)",
+   "concepts": 15223,
+   "active": 7957,
+   "omop_class": "Clinical Drug Form",
+   "colour": "#9ADBC5"
+  },
+  {
+   "tty": "SBDF",
+   "short": "Branded dose form",
+   "meaning": "Branded dose form (ingredient + dose form + brand)",
+   "concepts": 14683,
+   "active": 6119,
+   "omop_class": "Branded Drug Form",
+   "colour": "#C7E8B5"
+  },
+  {
+   "tty": "SCDG",
+   "short": "Clinical dose form group",
+   "meaning": "Clinical dose form group (ingredient + dose form group)",
+   "concepts": 16493,
+   "active": 9006,
+   "omop_class": "Clinical Dose Group",
+   "colour": "#7FCDBB"
+  },
+  {
+   "tty": "SBDG",
+   "short": "Branded dose form group",
+   "meaning": "Branded dose form group (brand + dose form group)",
+   "concepts": 20348,
+   "active": 8269,
+   "omop_class": "Branded Dose Group",
+   "colour": "#B5E2A8"
+  },
+  {
+   "tty": "SCD",
+   "short": "Clinical drug",
+   "meaning": "Clinical drug (ingredient + strength + dose form)",
+   "concepts": 40217,
+   "active": 17610,
+   "omop_class": "Clinical Drug",
+   "colour": "#5DA5DA"
+  },
+  {
+   "tty": "SBD",
+   "short": "Branded drug",
+   "meaning": "Branded drug (clinical drug + brand)",
+   "concepts": 24220,
+   "active": 9691,
+   "omop_class": "Branded Drug",
+   "colour": "#B276B2"
+  },
+  {
+   "tty": "GPCK",
+   "short": "Generic pack",
+   "meaning": "Generic pack",
+   "concepts": 949,
+   "active": 671,
+   "omop_class": "Clinical Pack",
+   "colour": "#60BD68"
+  },
+  {
+   "tty": "BPCK",
+   "short": "Branded pack",
+   "meaning": "Branded pack",
+   "concepts": 1030,
+   "active": 752,
+   "omop_class": "Branded Pack",
+   "colour": "#3D9970"
+  },
+  {
+   "tty": "DF",
+   "short": "Dose form",
+   "meaning": "Dose form",
+   "concepts": 191,
+   "active": 126,
+   "omop_class": "Dose Form",
+   "colour": "#D3D3D3"
+  },
+  {
+   "tty": "DFG",
+   "short": "Dose form group",
+   "meaning": "Dose form group",
+   "concepts": 47,
+   "active": 44,
+   "omop_class": "Dose Form Group",
+   "colour": "#B8B8B8"
+  },
+  {
+   "tty": "SCDFP",
+   "short": "Clinical dose form, precise",
+   "meaning": "Clinical dose form, precise (precise ingredient + dose form)",
+   "concepts": 4581,
+   "active": 4581,
+   "omop_class": "",
+   "colour": "#F4B6C2"
+  },
+  {
+   "tty": "SBDFP",
+   "short": "Branded dose form, precise",
+   "meaning": "Branded dose form, precise",
+   "concepts": 5210,
+   "active": 5210,
+   "omop_class": "",
+   "colour": "#F9D5DC"
+  },
+  {
+   "tty": "SCDGP",
+   "short": "Clinical dose form group, precise",
+   "meaning": "Clinical dose form group, precise",
+   "concepts": 4848,
+   "active": 4848,
+   "omop_class": "",
+   "colour": "#EFA6B6"
+  }
+ ],
+ "edges": [
+  {
+   "subject": "BN",
+   "relationship": "has_precise_ingredient",
+   "object": "PIN",
+   "rows": 7229,
+   "inverse": "precise_ingredient_of",
+   "meaning": "has this precise ingredient, the salt or ester actually used"
+  },
+  {
+   "subject": "BN",
+   "relationship": "ingredient_of",
+   "object": "SBD",
+   "rows": 24220,
+   "inverse": "has_ingredient",
+   "meaning": "is the ingredient (or brand name) of"
+  },
+  {
+   "subject": "BN",
+   "relationship": "ingredient_of",
+   "object": "SBDC",
+   "rows": 19620,
+   "inverse": "has_ingredient",
+   "meaning": "is the ingredient (or brand name) of"
+  },
+  {
+   "subject": "BN",
+   "relationship": "ingredient_of",
+   "object": "SBDF",
+   "rows": 14683,
+   "inverse": "has_ingredient",
+   "meaning": "is the ingredient (or brand name) of"
+  },
+  {
+   "subject": "BN",
+   "relationship": "ingredient_of",
+   "object": "SBDG",
+   "rows": 20348,
+   "inverse": "has_ingredient",
+   "meaning": "is the ingredient (or brand name) of"
+  },
+  {
+   "subject": "BN",
+   "relationship": "reformulated_to",
+   "object": "BN",
+   "rows": 53,
+   "inverse": "reformulation_of",
+   "meaning": "was reformulated to"
+  },
+  {
+   "subject": "BN",
+   "relationship": "reformulation_of",
+   "object": "BN",
+   "rows": 53,
+   "inverse": "reformulated_to",
+   "meaning": "is a reformulation of"
+  },
+  {
+   "subject": "BN",
+   "relationship": "tradename_of",
+   "object": "IN",
+   "rows": 18566,
+   "inverse": "has_tradename",
+   "meaning": "is the branded version of"
+  },
+  {
+   "subject": "BPCK",
+   "relationship": "contains",
+   "object": "SBD",
+   "rows": 928,
+   "inverse": "contained_in",
+   "meaning": "contains this drug"
+  },
+  {
+   "subject": "BPCK",
+   "relationship": "contains",
+   "object": "SCD",
+   "rows": 866,
+   "inverse": "contained_in",
+   "meaning": "contains this drug"
+  },
+  {
+   "subject": "BPCK",
+   "relationship": "has_dose_form",
+   "object": "DF",
+   "rows": 1030,
+   "inverse": "dose_form_of",
+   "meaning": "has this dose form"
+  },
+  {
+   "subject": "BPCK",
+   "relationship": "tradename_of",
+   "object": "GPCK",
+   "rows": 1030,
+   "inverse": "has_tradename",
+   "meaning": "is the branded version of"
+  },
+  {
+   "subject": "DF",
+   "relationship": "dose_form_of",
+   "object": "BPCK",
+   "rows": 1030,
+   "inverse": "has_dose_form",
+   "meaning": "is the dose form of"
+  },
+  {
+   "subject": "DF",
+   "relationship": "dose_form_of",
+   "object": "GPCK",
+   "rows": 949,
+   "inverse": "has_dose_form",
+   "meaning": "is the dose form of"
+  },
+  {
+   "subject": "DF",
+   "relationship": "dose_form_of",
+   "object": "SBD",
+   "rows": 24220,
+   "inverse": "has_dose_form",
+   "meaning": "is the dose form of"
+  },
+  {
+   "subject": "DF",
+   "relationship": "dose_form_of",
+   "object": "SBDF",
+   "rows": 14683,
+   "inverse": "has_dose_form",
+   "meaning": "is the dose form of"
+  },
+  {
+   "subject": "DF",
+   "relationship": "dose_form_of",
+   "object": "SCD",
+   "rows": 40217,
+   "inverse": "has_dose_form",
+   "meaning": "is the dose form of"
+  },
+  {
+   "subject": "DF",
+   "relationship": "dose_form_of",
+   "object": "SCDF",
+   "rows": 15223,
+   "inverse": "has_dose_form",
+   "meaning": "is the dose form of"
+  },
+  {
+   "subject": "DF",
+   "relationship": "isa",
+   "object": "DFG",
+   "rows": 229,
+   "inverse": "inverse_isa",
+   "meaning": "is a more specific kind of"
+  },
+  {
+   "subject": "DFG",
+   "relationship": "doseformgroup_of",
+   "object": "SBDG",
+   "rows": 20348,
+   "inverse": "has_doseformgroup",
+   "meaning": "is the dose form group of"
+  },
+  {
+   "subject": "DFG",
+   "relationship": "doseformgroup_of",
+   "object": "SCDG",
+   "rows": 16493,
+   "inverse": "has_doseformgroup",
+   "meaning": "is the dose form group of"
+  },
+  {
+   "subject": "DFG",
+   "relationship": "inverse_isa",
+   "object": "DF",
+   "rows": 229,
+   "inverse": "isa",
+   "meaning": "is the more general concept above"
+  },
+  {
+   "subject": "GPCK",
+   "relationship": "contains",
+   "object": "SCD",
+   "rows": 1614,
+   "inverse": "contained_in",
+   "meaning": "contains this drug"
+  },
+  {
+   "subject": "GPCK",
+   "relationship": "has_dose_form",
+   "object": "DF",
+   "rows": 949,
+   "inverse": "dose_form_of",
+   "meaning": "has this dose form"
+  },
+  {
+   "subject": "GPCK",
+   "relationship": "has_tradename",
+   "object": "BPCK",
+   "rows": 1030,
+   "inverse": "tradename_of",
+   "meaning": "has this branded version"
+  },
+  {
+   "subject": "IN",
+   "relationship": "boss_of",
+   "object": "SCDFP",
+   "rows": 2480,
+   "inverse": "has_boss",
+   "meaning": "is the basis of strength substance of"
+  },
+  {
+   "subject": "IN",
+   "relationship": "has_form",
+   "object": "PIN",
+   "rows": 3684,
+   "inverse": "form_of",
+   "meaning": "has this precise form"
+  },
+  {
+   "subject": "IN",
+   "relationship": "has_tradename",
+   "object": "BN",
+   "rows": 18566,
+   "inverse": "tradename_of",
+   "meaning": "has this branded version"
+  },
+  {
+   "subject": "IN",
+   "relationship": "ingredient_of",
+   "object": "SCDC",
+   "rows": 28449,
+   "inverse": "has_ingredient",
+   "meaning": "is the ingredient (or brand name) of"
+  },
+  {
+   "subject": "IN",
+   "relationship": "ingredient_of",
+   "object": "SCDF",
+   "rows": 24200,
+   "inverse": "has_ingredient",
+   "meaning": "is the ingredient (or brand name) of"
+  },
+  {
+   "subject": "IN",
+   "relationship": "ingredient_of",
+   "object": "SCDG",
+   "rows": 28063,
+   "inverse": "has_ingredient",
+   "meaning": "is the ingredient (or brand name) of"
+  },
+  {
+   "subject": "IN",
+   "relationship": "part_of",
+   "object": "MIN",
+   "rows": 10387,
+   "inverse": "has_part",
+   "meaning": "is one part of this combination"
+  },
+  {
+   "subject": "MIN",
+   "relationship": "has_part",
+   "object": "IN",
+   "rows": 10387,
+   "inverse": "part_of",
+   "meaning": "has this ingredient as one of its parts"
+  },
+  {
+   "subject": "MIN",
+   "relationship": "has_part",
+   "object": "PIN",
+   "rows": 176,
+   "inverse": "part_of",
+   "meaning": "has this ingredient as one of its parts"
+  },
+  {
+   "subject": "MIN",
+   "relationship": "ingredients_of",
+   "object": "SCD",
+   "rows": 12010,
+   "inverse": "has_ingredients",
+   "meaning": "is the full ingredient set of"
+  },
+  {
+   "subject": "PIN",
+   "relationship": "boss_of",
+   "object": "SCDFP",
+   "rows": 6357,
+   "inverse": "has_boss",
+   "meaning": "is the basis of strength substance of"
+  },
+  {
+   "subject": "PIN",
+   "relationship": "form_of",
+   "object": "IN",
+   "rows": 3684,
+   "inverse": "has_form",
+   "meaning": "is a salt, ester or precise form of"
+  },
+  {
+   "subject": "PIN",
+   "relationship": "part_of",
+   "object": "MIN",
+   "rows": 176,
+   "inverse": "has_part",
+   "meaning": "is one part of this combination"
+  },
+  {
+   "subject": "PIN",
+   "relationship": "precise_ingredient_of",
+   "object": "BN",
+   "rows": 7229,
+   "inverse": "has_precise_ingredient",
+   "meaning": "is the precise ingredient of"
+  },
+  {
+   "subject": "PIN",
+   "relationship": "precise_ingredient_of",
+   "object": "SCDC",
+   "rows": 5177,
+   "inverse": "has_precise_ingredient",
+   "meaning": "is the precise ingredient of"
+  },
+  {
+   "subject": "SBD",
+   "relationship": "consists_of",
+   "object": "SBDC",
+   "rows": 24220,
+   "inverse": "constitutes",
+   "meaning": "is made up of this component"
+  },
+  {
+   "subject": "SBD",
+   "relationship": "consists_of",
+   "object": "SCDC",
+   "rows": 34190,
+   "inverse": "constitutes",
+   "meaning": "is made up of this component"
+  },
+  {
+   "subject": "SBD",
+   "relationship": "contained_in",
+   "object": "BPCK",
+   "rows": 928,
+   "inverse": "contains",
+   "meaning": "is contained in this pack"
+  },
+  {
+   "subject": "SBD",
+   "relationship": "has_dose_form",
+   "object": "DF",
+   "rows": 24220,
+   "inverse": "dose_form_of",
+   "meaning": "has this dose form"
+  },
+  {
+   "subject": "SBD",
+   "relationship": "has_ingredient",
+   "object": "BN",
+   "rows": 24220,
+   "inverse": "ingredient_of",
+   "meaning": "has this ingredient (or, for a branded concept, this brand name)"
+  },
+  {
+   "subject": "SBD",
+   "relationship": "has_quantified_form",
+   "object": "SBD",
+   "rows": 3106,
+   "inverse": "quantified_form_of",
+   "meaning": "has this version with a package quantity"
+  },
+  {
+   "subject": "SBD",
+   "relationship": "isa",
+   "object": "SBDF",
+   "rows": 24220,
+   "inverse": "inverse_isa",
+   "meaning": "is a more specific kind of"
+  },
+  {
+   "subject": "SBD",
+   "relationship": "isa",
+   "object": "SBDFP",
+   "rows": 8881,
+   "inverse": "inverse_isa",
+   "meaning": "is a more specific kind of"
+  },
+  {
+   "subject": "SBD",
+   "relationship": "isa",
+   "object": "SBDG",
+   "rows": 38673,
+   "inverse": "inverse_isa",
+   "meaning": "is a more specific kind of"
+  },
+  {
+   "subject": "SBD",
+   "relationship": "quantified_form_of",
+   "object": "SBD",
+   "rows": 3106,
+   "inverse": "has_quantified_form",
+   "meaning": "is the same drug as this one, with a package quantity added"
+  },
+  {
+   "subject": "SBD",
+   "relationship": "tradename_of",
+   "object": "SCD",
+   "rows": 24220,
+   "inverse": "has_tradename",
+   "meaning": "is the branded version of"
+  },
+  {
+   "subject": "SBDC",
+   "relationship": "constitutes",
+   "object": "SBD",
+   "rows": 24220,
+   "inverse": "consists_of",
+   "meaning": "is a component of this drug"
+  },
+  {
+   "subject": "SBDC",
+   "relationship": "has_ingredient",
+   "object": "BN",
+   "rows": 19620,
+   "inverse": "ingredient_of",
+   "meaning": "has this ingredient (or, for a branded concept, this brand name)"
+  },
+  {
+   "subject": "SBDC",
+   "relationship": "tradename_of",
+   "object": "SCDC",
+   "rows": 28011,
+   "inverse": "has_tradename",
+   "meaning": "is the branded version of"
+  },
+  {
+   "subject": "SBDF",
+   "relationship": "has_dose_form",
+   "object": "DF",
+   "rows": 14683,
+   "inverse": "dose_form_of",
+   "meaning": "has this dose form"
+  },
+  {
+   "subject": "SBDF",
+   "relationship": "has_form",
+   "object": "SBDFP",
+   "rows": 5210,
+   "inverse": "form_of",
+   "meaning": "has this precise form"
+  },
+  {
+   "subject": "SBDF",
+   "relationship": "has_ingredient",
+   "object": "BN",
+   "rows": 14683,
+   "inverse": "ingredient_of",
+   "meaning": "has this ingredient (or, for a branded concept, this brand name)"
+  },
+  {
+   "subject": "SBDF",
+   "relationship": "inverse_isa",
+   "object": "SBD",
+   "rows": 24220,
+   "inverse": "isa",
+   "meaning": "is the more general concept above"
+  },
+  {
+   "subject": "SBDF",
+   "relationship": "isa",
+   "object": "SBDG",
+   "rows": 23066,
+   "inverse": "inverse_isa",
+   "meaning": "is a more specific kind of"
+  },
+  {
+   "subject": "SBDF",
+   "relationship": "tradename_of",
+   "object": "SCDF",
+   "rows": 14683,
+   "inverse": "has_tradename",
+   "meaning": "is the branded version of"
+  },
+  {
+   "subject": "SBDFP",
+   "relationship": "form_of",
+   "object": "SBDF",
+   "rows": 5210,
+   "inverse": "has_form",
+   "meaning": "is a salt, ester or precise form of"
+  },
+  {
+   "subject": "SBDFP",
+   "relationship": "inverse_isa",
+   "object": "SBD",
+   "rows": 8881,
+   "inverse": "isa",
+   "meaning": "is the more general concept above"
+  },
+  {
+   "subject": "SBDFP",
+   "relationship": "tradename_of",
+   "object": "SCDFP",
+   "rows": 5210,
+   "inverse": "has_tradename",
+   "meaning": "is the branded version of"
+  },
+  {
+   "subject": "SBDG",
+   "relationship": "has_doseformgroup",
+   "object": "DFG",
+   "rows": 20348,
+   "inverse": "doseformgroup_of",
+   "meaning": "belongs to this dose form group"
+  },
+  {
+   "subject": "SBDG",
+   "relationship": "has_ingredient",
+   "object": "BN",
+   "rows": 20348,
+   "inverse": "ingredient_of",
+   "meaning": "has this ingredient (or, for a branded concept, this brand name)"
+  },
+  {
+   "subject": "SBDG",
+   "relationship": "inverse_isa",
+   "object": "SBD",
+   "rows": 38673,
+   "inverse": "isa",
+   "meaning": "is the more general concept above"
+  },
+  {
+   "subject": "SBDG",
+   "relationship": "inverse_isa",
+   "object": "SBDF",
+   "rows": 23066,
+   "inverse": "isa",
+   "meaning": "is the more general concept above"
+  },
+  {
+   "subject": "SBDG",
+   "relationship": "tradename_of",
+   "object": "SCDG",
+   "rows": 20348,
+   "inverse": "has_tradename",
+   "meaning": "is the branded version of"
+  },
+  {
+   "subject": "SBDG",
+   "relationship": "tradename_of",
+   "object": "SCDGP",
+   "rows": 7140,
+   "inverse": "has_tradename",
+   "meaning": "is the branded version of"
+  },
+  {
+   "subject": "SCD",
+   "relationship": "consists_of",
+   "object": "SCDC",
+   "rows": 59051,
+   "inverse": "constitutes",
+   "meaning": "is made up of this component"
+  },
+  {
+   "subject": "SCD",
+   "relationship": "contained_in",
+   "object": "BPCK",
+   "rows": 866,
+   "inverse": "contains",
+   "meaning": "is contained in this pack"
+  },
+  {
+   "subject": "SCD",
+   "relationship": "contained_in",
+   "object": "GPCK",
+   "rows": 1614,
+   "inverse": "contains",
+   "meaning": "is contained in this pack"
+  },
+  {
+   "subject": "SCD",
+   "relationship": "has_dose_form",
+   "object": "DF",
+   "rows": 40217,
+   "inverse": "dose_form_of",
+   "meaning": "has this dose form"
+  },
+  {
+   "subject": "SCD",
+   "relationship": "has_ingredients",
+   "object": "MIN",
+   "rows": 12010,
+   "inverse": "ingredients_of",
+   "meaning": "has this combination as its full ingredient set"
+  },
+  {
+   "subject": "SCD",
+   "relationship": "has_quantified_form",
+   "object": "SCD",
+   "rows": 3821,
+   "inverse": "quantified_form_of",
+   "meaning": "has this version with a package quantity"
+  },
+  {
+   "subject": "SCD",
+   "relationship": "has_tradename",
+   "object": "SBD",
+   "rows": 24220,
+   "inverse": "tradename_of",
+   "meaning": "has this branded version"
+  },
+  {
+   "subject": "SCD",
+   "relationship": "isa",
+   "object": "SCDF",
+   "rows": 40217,
+   "inverse": "inverse_isa",
+   "meaning": "is a more specific kind of"
+  },
+  {
+   "subject": "SCD",
+   "relationship": "isa",
+   "object": "SCDFP",
+   "rows": 11274,
+   "inverse": "inverse_isa",
+   "meaning": "is a more specific kind of"
+  },
+  {
+   "subject": "SCD",
+   "relationship": "isa",
+   "object": "SCDG",
+   "rows": 62908,
+   "inverse": "inverse_isa",
+   "meaning": "is a more specific kind of"
+  },
+  {
+   "subject": "SCD",
+   "relationship": "quantified_form_of",
+   "object": "SCD",
+   "rows": 3821,
+   "inverse": "has_quantified_form",
+   "meaning": "is the same drug as this one, with a package quantity added"
+  },
+  {
+   "subject": "SCDC",
+   "relationship": "constitutes",
+   "object": "SBD",
+   "rows": 34190,
+   "inverse": "consists_of",
+   "meaning": "is a component of this drug"
+  },
+  {
+   "subject": "SCDC",
+   "relationship": "constitutes",
+   "object": "SCD",
+   "rows": 59051,
+   "inverse": "consists_of",
+   "meaning": "is a component of this drug"
+  },
+  {
+   "subject": "SCDC",
+   "relationship": "has_ingredient",
+   "object": "IN",
+   "rows": 28449,
+   "inverse": "ingredient_of",
+   "meaning": "has this ingredient (or, for a branded concept, this brand name)"
+  },
+  {
+   "subject": "SCDC",
+   "relationship": "has_precise_ingredient",
+   "object": "PIN",
+   "rows": 5177,
+   "inverse": "precise_ingredient_of",
+   "meaning": "has this precise ingredient, the salt or ester actually used"
+  },
+  {
+   "subject": "SCDC",
+   "relationship": "has_tradename",
+   "object": "SBDC",
+   "rows": 28011,
+   "inverse": "tradename_of",
+   "meaning": "has this branded version"
+  },
+  {
+   "subject": "SCDF",
+   "relationship": "has_dose_form",
+   "object": "DF",
+   "rows": 15223,
+   "inverse": "dose_form_of",
+   "meaning": "has this dose form"
+  },
+  {
+   "subject": "SCDF",
+   "relationship": "has_form",
+   "object": "SCDFP",
+   "rows": 4581,
+   "inverse": "form_of",
+   "meaning": "has this precise form"
+  },
+  {
+   "subject": "SCDF",
+   "relationship": "has_ingredient",
+   "object": "IN",
+   "rows": 24200,
+   "inverse": "ingredient_of",
+   "meaning": "has this ingredient (or, for a branded concept, this brand name)"
+  },
+  {
+   "subject": "SCDF",
+   "relationship": "has_tradename",
+   "object": "SBDF",
+   "rows": 14683,
+   "inverse": "tradename_of",
+   "meaning": "has this branded version"
+  },
+  {
+   "subject": "SCDF",
+   "relationship": "inverse_isa",
+   "object": "SCD",
+   "rows": 40217,
+   "inverse": "isa",
+   "meaning": "is the more general concept above"
+  },
+  {
+   "subject": "SCDF",
+   "relationship": "isa",
+   "object": "SCDG",
+   "rows": 24128,
+   "inverse": "inverse_isa",
+   "meaning": "is a more specific kind of"
+  },
+  {
+   "subject": "SCDFP",
+   "relationship": "form_of",
+   "object": "SCDF",
+   "rows": 4581,
+   "inverse": "has_form",
+   "meaning": "is a salt, ester or precise form of"
+  },
+  {
+   "subject": "SCDFP",
+   "relationship": "has_boss",
+   "object": "IN",
+   "rows": 2480,
+   "inverse": "boss_of",
+   "meaning": "has this basis of strength substance"
+  },
+  {
+   "subject": "SCDFP",
+   "relationship": "has_boss",
+   "object": "PIN",
+   "rows": 6357,
+   "inverse": "boss_of",
+   "meaning": "has this basis of strength substance"
+  },
+  {
+   "subject": "SCDFP",
+   "relationship": "has_tradename",
+   "object": "SBDFP",
+   "rows": 5210,
+   "inverse": "tradename_of",
+   "meaning": "has this branded version"
+  },
+  {
+   "subject": "SCDFP",
+   "relationship": "inverse_isa",
+   "object": "SCD",
+   "rows": 11274,
+   "inverse": "isa",
+   "meaning": "is the more general concept above"
+  },
+  {
+   "subject": "SCDFP",
+   "relationship": "isa",
+   "object": "SCDGP",
+   "rows": 7182,
+   "inverse": "inverse_isa",
+   "meaning": "is a more specific kind of"
+  },
+  {
+   "subject": "SCDG",
+   "relationship": "has_doseformgroup",
+   "object": "DFG",
+   "rows": 16493,
+   "inverse": "doseformgroup_of",
+   "meaning": "belongs to this dose form group"
+  },
+  {
+   "subject": "SCDG",
+   "relationship": "has_form",
+   "object": "SCDGP",
+   "rows": 4851,
+   "inverse": "form_of",
+   "meaning": "has this precise form"
+  },
+  {
+   "subject": "SCDG",
+   "relationship": "has_ingredient",
+   "object": "IN",
+   "rows": 28063,
+   "inverse": "ingredient_of",
+   "meaning": "has this ingredient (or, for a branded concept, this brand name)"
+  },
+  {
+   "subject": "SCDG",
+   "relationship": "has_tradename",
+   "object": "SBDG",
+   "rows": 20348,
+   "inverse": "tradename_of",
+   "meaning": "has this branded version"
+  },
+  {
+   "subject": "SCDG",
+   "relationship": "inverse_isa",
+   "object": "SCD",
+   "rows": 62908,
+   "inverse": "isa",
+   "meaning": "is the more general concept above"
+  },
+  {
+   "subject": "SCDG",
+   "relationship": "inverse_isa",
+   "object": "SCDF",
+   "rows": 24128,
+   "inverse": "isa",
+   "meaning": "is the more general concept above"
+  },
+  {
+   "subject": "SCDGP",
+   "relationship": "form_of",
+   "object": "SCDG",
+   "rows": 4851,
+   "inverse": "has_form",
+   "meaning": "is a salt, ester or precise form of"
+  },
+  {
+   "subject": "SCDGP",
+   "relationship": "has_tradename",
+   "object": "SBDG",
+   "rows": 7140,
+   "inverse": "tradename_of",
+   "meaning": "has this branded version"
+  },
+  {
+   "subject": "SCDGP",
+   "relationship": "inverse_isa",
+   "object": "SCDFP",
+   "rows": 7182,
+   "inverse": "isa",
+   "meaning": "is the more general concept above"
+  }
+ ],
+ "default_paths": {
+  "BN": [
+   "BN",
+   "IN"
+  ],
+  "SBDFP": [
+   "SBDFP",
+   "SBD",
+   "SCDC",
+   "IN"
+  ],
+  "BPCK": [
+   "BPCK",
+   "GPCK",
+   "SCD",
+   "SCDC",
+   "IN"
+  ],
+  "SBDG": [
+   "SBDG",
+   "BN",
+   "IN"
+  ],
+  "GPCK": [
+   "GPCK",
+   "SCD",
+   "SCDC",
+   "IN"
+  ],
+  "SCD": [
+   "SCD",
+   "SCDC",
+   "IN"
+  ],
+  "SCDC": [
+   "SCDC",
+   "IN"
+  ],
+  "MIN": [
+   "MIN",
+   "IN"
+  ],
+  "SCDF": [
+   "SCDF",
+   "IN"
+  ],
+  "PIN": [
+   "PIN",
+   "IN"
+  ],
+  "SCDFP": [
+   "SCDFP",
+   "SCD",
+   "SCDC",
+   "IN"
+  ],
+  "SBD": [
+   "SBD",
+   "SCDC",
+   "IN"
+  ],
+  "SCDG": [
+   "SCDG",
+   "IN"
+  ],
+  "SBDC": [
+   "SBDC",
+   "SCDC",
+   "IN"
+  ],
+  "SCDGP": [
+   "SCDGP",
+   "SCDFP",
+   "SCD",
+   "SCDC",
+   "IN"
+  ],
+  "SBDF": [
+   "SBDF",
+   "SCDF",
+   "IN"
+  ]
+ },
+ "all_paths": {
+  "BN>BPCK": [
+   "BN",
+   "SBD",
+   "BPCK"
+  ],
+  "SBDF>SBDC": [
+   "SBDF",
+   "SBD",
+   "SBDC"
+  ],
+  "BN>DF": [
+   "BN",
+   "SBD",
+   "SCD",
+   "DF"
+  ],
+  "SBDF>SBDFP": [
+   "SBDF",
+   "SBD",
+   "SBDFP"
+  ],
+  "BN>DFG": [
+   "BN",
+   "SBD",
+   "SBDG",
+   "DFG"
+  ],
+  "SBDF>SBDG": [
+   "SBDF",
+   "SBDG"
+  ],
+  "BN>GPCK": [
+   "BN",
+   "SBD",
+   "SCD",
+   "GPCK"
+  ],
+  "SBDF>SCD": [
+   "SBDF",
+   "SBD",
+   "SCD"
+  ],
+  "BN>IN": [
+   "BN",
+   "IN"
+  ],
+  "SBDF>SCDC": [
+   "SBDF",
+   "SBD",
+   "SCD",
+   "SCDC"
+  ],
+  "BN>MIN": [
+   "BN",
+   "SBD",
+   "SCD",
+   "MIN"
+  ],
+  "SBDF>SCDF": [
+   "SBDF",
+   "SCDF"
+  ],
+  "BN>PIN": [
+   "BN",
+   "PIN"
+  ],
+  "SBDF>SCDFP": [
+   "SBDF",
+   "SBD",
+   "SCD",
+   "SCDFP"
+  ],
+  "BN>SBD": [
+   "BN",
+   "SBD"
+  ],
+  "SBDF>SCDG": [
+   "SBDF",
+   "SBDG",
+   "SCDG"
+  ],
+  "BN>SBDC": [
+   "BN",
+   "SBDC"
+  ],
+  "SBDF>SCDGP": [
+   "SBDF",
+   "SBD",
+   "SCD",
+   "SCDFP",
+   "SCDGP"
+  ],
+  "BN>SBDF": [
+   "BN",
+   "SBDF"
+  ],
+  "SBDFP>BN": [
+   "SBDFP",
+   "SBD",
+   "BN"
+  ],
+  "BN>SBDFP": [
+   "BN",
+   "SBD",
+   "SBDFP"
+  ],
+  "SBDFP>BPCK": [
+   "SBDFP",
+   "SBD",
+   "BPCK"
+  ],
+  "BN>SBDG": [
+   "BN",
+   "SBDG"
+  ],
+  "SBDFP>DF": [
+   "SBDFP",
+   "SBD",
+   "DF"
+  ],
+  "BN>SCD": [
+   "BN",
+   "SBD",
+   "SCD"
+  ],
+  "SBDFP>DFG": [
+   "SBDFP",
+   "SBD",
+   "SBDG",
+   "DFG"
+  ],
+  "BN>SCDC": [
+   "BN",
+   "SBDC",
+   "SCDC"
+  ],
+  "SBDFP>GPCK": [
+   "SBDFP",
+   "SBD",
+   "SCD",
+   "GPCK"
+  ],
+  "BN>SCDF": [
+   "BN",
+   "SBDF",
+   "SCDF"
+  ],
+  "SBDFP>IN": [
+   "SBDFP",
+   "SBD",
+   "SCDC",
+   "IN"
+  ],
+  "BN>SCDFP": [
+   "BN",
+   "SBD",
+   "SCD",
+   "SCDFP"
+  ],
+  "SBDFP>MIN": [
+   "SBDFP",
+   "SBD",
+   "SCD",
+   "MIN"
+  ],
+  "BN>SCDG": [
+   "BN",
+   "SBDG",
+   "SCDG"
+  ],
+  "SBDFP>PIN": [
+   "SBDFP",
+   "SBD",
+   "SCDC",
+   "PIN"
+  ],
+  "BN>SCDGP": [
+   "BN",
+   "SBD",
+   "SCD",
+   "SCDFP",
+   "SCDGP"
+  ],
+  "SBDFP>SBD": [
+   "SBDFP",
+   "SBD"
+  ],
+  "BPCK>BN": [
+   "BPCK",
+   "SBD",
+   "SBDF",
+   "BN"
+  ],
+  "SBDFP>SBDC": [
+   "SBDFP",
+   "SBD",
+   "SBDC"
+  ],
+  "BPCK>DF": [
+   "BPCK",
+   "DF"
+  ],
+  "SBDFP>SBDF": [
+   "SBDFP",
+   "SBD",
+   "SBDF"
+  ],
+  "BPCK>DFG": [
+   "BPCK",
+   "GPCK",
+   "SCD",
+   "SCDG",
+   "DFG"
+  ],
+  "SBDFP>SBDG": [
+   "SBDFP",
+   "SBD",
+   "SBDG"
+  ],
+  "BPCK>GPCK": [
+   "BPCK",
+   "GPCK"
+  ],
+  "SBDFP>SCD": [
+   "SBDFP",
+   "SBD",
+   "SCD"
+  ],
+  "BPCK>IN": [
+   "BPCK",
+   "GPCK",
+   "SCD",
+   "SCDC",
+   "IN"
+  ],
+  "SBDFP>SCDC": [
+   "SBDFP",
+   "SBD",
+   "SCDC"
+  ],
+  "BPCK>MIN": [
+   "BPCK",
+   "GPCK",
+   "SCD",
+   "MIN"
+  ],
+  "SBDFP>SCDF": [
+   "SBDFP",
+   "SBD",
+   "SCD",
+   "SCDF"
+  ],
+  "BPCK>PIN": [
+   "BPCK",
+   "GPCK",
+   "SCD",
+   "SCDC",
+   "PIN"
+  ],
+  "SBDFP>SCDFP": [
+   "SBDFP",
+   "SBD",
+   "SCD",
+   "SCDFP"
+  ],
+  "BPCK>SBD": [
+   "BPCK",
+   "SBD"
+  ],
+  "SBDFP>SCDG": [
+   "SBDFP",
+   "SBD",
+   "SCD",
+   "SCDG"
+  ],
+  "BPCK>SBDC": [
+   "BPCK",
+   "SBD",
+   "SBDC"
+  ],
+  "SBDFP>SCDGP": [
+   "SBDFP",
+   "SBD",
+   "SCD",
+   "SCDFP",
+   "SCDGP"
+  ],
+  "BPCK>SBDF": [
+   "BPCK",
+   "SBD",
+   "SBDF"
+  ],
+  "SBDG>BN": [
+   "SBDG",
+   "BN"
+  ],
+  "BPCK>SBDFP": [
+   "BPCK",
+   "SBD",
+   "SBDFP"
+  ],
+  "SBDG>BPCK": [
+   "SBDG",
+   "SBD",
+   "BPCK"
+  ],
+  "BPCK>SBDG": [
+   "BPCK",
+   "SBD",
+   "SBDG"
+  ],
+  "SBDG>DF": [
+   "SBDG",
+   "SBD",
+   "DF"
+  ],
+  "BPCK>SCD": [
+   "BPCK",
+   "GPCK",
+   "SCD"
+  ],
+  "SBDG>DFG": [
+   "SBDG",
+   "DFG"
+  ],
+  "BPCK>SCDC": [
+   "BPCK",
+   "GPCK",
+   "SCD",
+   "SCDC"
+  ],
+  "SBDG>GPCK": [
+   "SBDG",
+   "SBD",
+   "SCD",
+   "GPCK"
+  ],
+  "BPCK>SCDF": [
+   "BPCK",
+   "GPCK",
+   "SCD",
+   "SCDF"
+  ],
+  "SBDG>IN": [
+   "SBDG",
+   "BN",
+   "IN"
+  ],
+  "BPCK>SCDFP": [
+   "BPCK",
+   "GPCK",
+   "SCD",
+   "SCDFP"
+  ],
+  "SBDG>MIN": [
+   "SBDG",
+   "SBD",
+   "SCD",
+   "MIN"
+  ],
+  "BPCK>SCDG": [
+   "BPCK",
+   "GPCK",
+   "SCD",
+   "SCDG"
+  ],
+  "SBDG>PIN": [
+   "SBDG",
+   "SBD",
+   "SCD",
+   "SCDC",
+   "PIN"
+  ],
+  "BPCK>SCDGP": [
+   "BPCK",
+   "GPCK",
+   "SCD",
+   "SCDFP",
+   "SCDGP"
+  ],
+  "SBDG>SBD": [
+   "SBDG",
+   "SBD"
+  ],
+  "GPCK>BN": [
+   "GPCK",
+   "SCD",
+   "SBD",
+   "SBDF",
+   "BN"
+  ],
+  "SBDG>SBDC": [
+   "SBDG",
+   "SBD",
+   "SBDC"
+  ],
+  "GPCK>BPCK": [
+   "GPCK",
+   "BPCK"
+  ],
+  "SBDG>SBDF": [
+   "SBDG",
+   "SBDF"
+  ],
+  "GPCK>DF": [
+   "GPCK",
+   "DF"
+  ],
+  "SBDG>SBDFP": [
+   "SBDG",
+   "SBD",
+   "SBDFP"
+  ],
+  "GPCK>DFG": [
+   "GPCK",
+   "SCD",
+   "SCDG",
+   "DFG"
+  ],
+  "SBDG>SCD": [
+   "SBDG",
+   "SBD",
+   "SCD"
+  ],
+  "GPCK>IN": [
+   "GPCK",
+   "SCD",
+   "SCDC",
+   "IN"
+  ],
+  "SBDG>SCDC": [
+   "SBDG",
+   "SBD",
+   "SCD",
+   "SCDC"
+  ],
+  "GPCK>MIN": [
+   "GPCK",
+   "SCD",
+   "MIN"
+  ],
+  "SBDG>SCDF": [
+   "SBDG",
+   "SBD",
+   "SCD",
+   "SCDF"
+  ],
+  "GPCK>PIN": [
+   "GPCK",
+   "SCD",
+   "SCDC",
+   "PIN"
+  ],
+  "SBDG>SCDFP": [
+   "SBDG",
+   "SBD",
+   "SCD",
+   "SCDFP"
+  ],
+  "GPCK>SBD": [
+   "GPCK",
+   "SCD",
+   "SBD"
+  ],
+  "SBDG>SCDG": [
+   "SBDG",
+   "SCDG"
+  ],
+  "GPCK>SBDC": [
+   "GPCK",
+   "SCD",
+   "SBD",
+   "SBDC"
+  ],
+  "SBDG>SCDGP": [
+   "SBDG",
+   "SBD",
+   "SCD",
+   "SCDFP",
+   "SCDGP",
+   "SCDG",
+   "SBDG",
+   "SCDG",
+   "SCDGP"
+  ],
+  "GPCK>SBDF": [
+   "GPCK",
+   "SCD",
+   "SBD",
+   "SBDF"
+  ],
+  "SCD>BN": [
+   "SCD",
+   "SBD",
+   "BN"
+  ],
+  "GPCK>SBDFP": [
+   "GPCK",
+   "SCD",
+   "SBD",
+   "SBDFP"
+  ],
+  "SCD>BPCK": [
+   "SCD",
+   "GPCK",
+   "BPCK"
+  ],
+  "GPCK>SBDG": [
+   "GPCK",
+   "SCD",
+   "SBD",
+   "SBDG"
+  ],
+  "SCD>DF": [
+   "SCD",
+   "DF"
+  ],
+  "GPCK>SCD": [
+   "GPCK",
+   "SCD"
+  ],
+  "SCD>DFG": [
+   "SCD",
+   "SCDG",
+   "DFG"
+  ],
+  "GPCK>SCDC": [
+   "GPCK",
+   "SCD",
+   "SCDC"
+  ],
+  "SCD>GPCK": [
+   "SCD",
+   "GPCK"
+  ],
+  "GPCK>SCDF": [
+   "GPCK",
+   "SCD",
+   "SCDF"
+  ],
+  "SCD>IN": [
+   "SCD",
+   "SCDC",
+   "IN"
+  ],
+  "GPCK>SCDFP": [
+   "GPCK",
+   "SCD",
+   "SCDFP"
+  ],
+  "SCD>MIN": [
+   "SCD",
+   "MIN"
+  ],
+  "GPCK>SCDG": [
+   "GPCK",
+   "SCD",
+   "SCDG"
+  ],
+  "SCD>PIN": [
+   "SCD",
+   "SCDC",
+   "PIN"
+  ],
+  "GPCK>SCDGP": [
+   "GPCK",
+   "SCD",
+   "SCDFP",
+   "SCDGP"
+  ],
+  "SCD>SBD": [
+   "SCD",
+   "SBD"
+  ],
+  "IN>BN": [
+   "IN",
+   "BN"
+  ],
+  "SCD>SBDC": [
+   "SCD",
+   "SBD",
+   "SBDC"
+  ],
+  "IN>BPCK": [
+   "IN",
+   "SCDC",
+   "SCD",
+   "GPCK",
+   "BPCK"
+  ],
+  "SCD>SBDF": [
+   "SCD",
+   "SBD",
+   "SBDF"
+  ],
+  "IN>DF": [
+   "IN",
+   "SCDC",
+   "SCD",
+   "DF"
+  ],
+  "SCD>SBDFP": [
+   "SCD",
+   "SBD",
+   "SBDFP"
+  ],
+  "IN>DFG": [
+   "IN",
+   "SCDG",
+   "DFG"
+  ],
+  "SCD>SBDG": [
+   "SCD",
+   "SBD",
+   "SBDG"
+  ],
+  "IN>GPCK": [
+   "IN",
+   "SCDC",
+   "SCD",
+   "GPCK"
+  ],
+  "SCD>SCDC": [
+   "SCD",
+   "SCDC"
+  ],
+  "IN>MIN": [
+   "IN",
+   "MIN"
+  ],
+  "SCD>SCDF": [
+   "SCD",
+   "SCDF"
+  ],
+  "IN>PIN": [
+   "IN",
+   "PIN"
+  ],
+  "SCD>SCDFP": [
+   "SCD",
+   "SCDFP"
+  ],
+  "IN>SBD": [
+   "IN",
+   "BN",
+   "SBD"
+  ],
+  "SCD>SCDG": [
+   "SCD",
+   "SCDG"
+  ],
+  "IN>SBDC": [
+   "IN",
+   "BN",
+   "SBDC"
+  ],
+  "SCD>SCDGP": [
+   "SCD",
+   "SCDFP",
+   "SCDGP"
+  ],
+  "IN>SBDF": [
+   "IN",
+   "BN",
+   "SBDF"
+  ],
+  "SCDC>BN": [
+   "SCDC",
+   "SBD",
+   "SBDF",
+   "BN"
+  ],
+  "IN>SBDFP": [
+   "IN",
+   "SCDC",
+   "SBD",
+   "SBDFP"
+  ],
+  "SCDC>BPCK": [
+   "SCDC",
+   "SCD",
+   "GPCK",
+   "BPCK"
+  ],
+  "IN>SBDG": [
+   "IN",
+   "SCDG",
+   "SBDG"
+  ],
+  "SCDC>DF": [
+   "SCDC",
+   "SCD",
+   "DF"
+  ],
+  "IN>SCD": [
+   "IN",
+   "SCDC",
+   "SCD"
+  ],
+  "SCDC>DFG": [
+   "SCDC",
+   "SCD",
+   "SCDG",
+   "DFG"
+  ],
+  "IN>SCDC": [
+   "IN",
+   "SCDC"
+  ],
+  "SCDC>GPCK": [
+   "SCDC",
+   "SCD",
+   "GPCK"
+  ],
+  "IN>SCDF": [
+   "IN",
+   "SCDF"
+  ],
+  "SCDC>IN": [
+   "SCDC",
+   "IN"
+  ],
+  "IN>SCDFP": [
+   "IN",
+   "SCDC",
+   "SCD",
+   "SCDFP"
+  ],
+  "SCDC>MIN": [
+   "SCDC",
+   "SCD",
+   "MIN"
+  ],
+  "IN>SCDG": [
+   "IN",
+   "SCDG"
+  ],
+  "SCDC>PIN": [
+   "SCDC",
+   "PIN"
+  ],
+  "IN>SCDGP": [
+   "IN",
+   "SCDC",
+   "SCD",
+   "SCDFP",
+   "SCDGP"
+  ],
+  "SCDC>SBD": [
+   "SCDC",
+   "SBD"
+  ],
+  "MIN>BN": [
+   "MIN",
+   "SCD",
+   "SBD",
+   "BN"
+  ],
+  "SCDC>SBDC": [
+   "SCDC",
+   "SBDC"
+  ],
+  "MIN>BPCK": [
+   "MIN",
+   "SCD",
+   "GPCK",
+   "BPCK"
+  ],
+  "SCDC>SBDF": [
+   "SCDC",
+   "SBD",
+   "SBDF"
+  ],
+  "MIN>DF": [
+   "MIN",
+   "SCD",
+   "DF"
+  ],
+  "SCDC>SBDFP": [
+   "SCDC",
+   "SBD",
+   "SBDFP"
+  ],
+  "MIN>DFG": [
+   "MIN",
+   "SCD",
+   "SCDG",
+   "DFG"
+  ],
+  "SCDC>SBDG": [
+   "SCDC",
+   "SBD",
+   "SBDG"
+  ],
+  "MIN>GPCK": [
+   "MIN",
+   "SCD",
+   "GPCK"
+  ],
+  "SCDC>SCD": [
+   "SCDC",
+   "SCD"
+  ],
+  "MIN>IN": [
+   "MIN",
+   "IN"
+  ],
+  "SCDC>SCDF": [
+   "SCDC",
+   "SCD",
+   "SCDF"
+  ],
+  "MIN>PIN": [
+   "MIN",
+   "SCD",
+   "SCDC",
+   "PIN"
+  ],
+  "SCDC>SCDFP": [
+   "SCDC",
+   "SCD",
+   "SCDFP"
+  ],
+  "MIN>SBD": [
+   "MIN",
+   "SCD",
+   "SBD"
+  ],
+  "SCDC>SCDG": [
+   "SCDC",
+   "SCD",
+   "SCDG"
+  ],
+  "MIN>SBDC": [
+   "MIN",
+   "SCD",
+   "SBD",
+   "SBDC"
+  ],
+  "SCDC>SCDGP": [
+   "SCDC",
+   "SCD",
+   "SCDFP",
+   "SCDGP"
+  ],
+  "MIN>SBDF": [
+   "MIN",
+   "SCD",
+   "SBD",
+   "SBDF"
+  ],
+  "SCDF>BN": [
+   "SCDF",
+   "SBDF",
+   "BN"
+  ],
+  "MIN>SBDFP": [
+   "MIN",
+   "SCD",
+   "SBD",
+   "SBDFP"
+  ],
+  "SCDF>BPCK": [
+   "SCDF",
+   "SCD",
+   "GPCK",
+   "BPCK"
+  ],
+  "MIN>SBDG": [
+   "MIN",
+   "SCD",
+   "SBD",
+   "SBDG"
+  ],
+  "SCDF>DF": [
+   "SCDF",
+   "DF"
+  ],
+  "MIN>SCD": [
+   "MIN",
+   "SCD"
+  ],
+  "SCDF>DFG": [
+   "SCDF",
+   "SCDG",
+   "DFG"
+  ],
+  "MIN>SCDC": [
+   "MIN",
+   "SCD",
+   "SCDC"
+  ],
+  "SCDF>GPCK": [
+   "SCDF",
+   "SCD",
+   "GPCK"
+  ],
+  "MIN>SCDF": [
+   "MIN",
+   "SCD",
+   "SCDF"
+  ],
+  "SCDF>IN": [
+   "SCDF",
+   "IN"
+  ],
+  "MIN>SCDFP": [
+   "MIN",
+   "SCD",
+   "SCDFP"
+  ],
+  "SCDF>MIN": [
+   "SCDF",
+   "SCD",
+   "MIN"
+  ],
+  "MIN>SCDG": [
+   "MIN",
+   "SCD",
+   "SCDG"
+  ],
+  "SCDF>PIN": [
+   "SCDF",
+   "SCD",
+   "SCDC",
+   "PIN"
+  ],
+  "MIN>SCDGP": [
+   "MIN",
+   "SCD",
+   "SCDFP",
+   "SCDGP"
+  ],
+  "SCDF>SBD": [
+   "SCDF",
+   "SCD",
+   "SBD"
+  ],
+  "PIN>BN": [
+   "PIN",
+   "SCDC",
+   "SBD",
+   "BN"
+  ],
+  "SCDF>SBDC": [
+   "SCDF",
+   "SCD",
+   "SBD",
+   "SBDC"
+  ],
+  "PIN>BPCK": [
+   "PIN",
+   "SCDC",
+   "SCD",
+   "GPCK",
+   "BPCK"
+  ],
+  "SCDF>SBDF": [
+   "SCDF",
+   "SBDF"
+  ],
+  "PIN>DF": [
+   "PIN",
+   "SCDC",
+   "SCD",
+   "DF"
+  ],
+  "SCDF>SBDFP": [
+   "SCDF",
+   "SCD",
+   "SBD",
+   "SBDFP"
+  ],
+  "PIN>DFG": [
+   "PIN",
+   "SCDC",
+   "SCD",
+   "SCDG",
+   "DFG"
+  ],
+  "SCDF>SBDG": [
+   "SCDF",
+   "SCDG",
+   "SBDG"
+  ],
+  "PIN>GPCK": [
+   "PIN",
+   "SCDC",
+   "SCD",
+   "GPCK"
+  ],
+  "SCDF>SCD": [
+   "SCDF",
+   "SCD"
+  ],
+  "PIN>IN": [
+   "PIN",
+   "IN"
+  ],
+  "SCDF>SCDC": [
+   "SCDF",
+   "SCD",
+   "SCDC"
+  ],
+  "PIN>MIN": [
+   "PIN",
+   "SCDC",
+   "SCD",
+   "MIN"
+  ],
+  "SCDF>SCDFP": [
+   "SCDF",
+   "SCD",
+   "SCDFP"
+  ],
+  "PIN>SBD": [
+   "PIN",
+   "SCDC",
+   "SBD"
+  ],
+  "SCDF>SCDG": [
+   "SCDF",
+   "SCDG"
+  ],
+  "PIN>SBDC": [
+   "PIN",
+   "SCDC",
+   "SBDC"
+  ],
+  "SCDF>SCDGP": [
+   "SCDF",
+   "SCD",
+   "SCDFP",
+   "SCDGP"
+  ],
+  "PIN>SBDF": [
+   "PIN",
+   "SCDC",
+   "SBD",
+   "SBDF"
+  ],
+  "SCDFP>BN": [
+   "SCDFP",
+   "SCD",
+   "SBD",
+   "BN"
+  ],
+  "PIN>SBDFP": [
+   "PIN",
+   "SCDC",
+   "SBD",
+   "SBDFP"
+  ],
+  "SCDFP>BPCK": [
+   "SCDFP",
+   "SCD",
+   "GPCK",
+   "BPCK"
+  ],
+  "PIN>SBDG": [
+   "PIN",
+   "SCDC",
+   "SCD",
+   "SBD",
+   "SBDG"
+  ],
+  "SCDFP>DF": [
+   "SCDFP",
+   "SCD",
+   "DF"
+  ],
+  "PIN>SCD": [
+   "PIN",
+   "SCDC",
+   "SCD"
+  ],
+  "SCDFP>DFG": [
+   "SCDFP",
+   "SCD",
+   "SCDG",
+   "DFG"
+  ],
+  "PIN>SCDC": [
+   "PIN",
+   "SCDC"
+  ],
+  "SCDFP>GPCK": [
+   "SCDFP",
+   "SCD",
+   "GPCK"
+  ],
+  "PIN>SCDF": [
+   "PIN",
+   "SCDC",
+   "SCD",
+   "SCDF"
+  ],
+  "SCDFP>IN": [
+   "SCDFP",
+   "SCD",
+   "SCDC",
+   "IN"
+  ],
+  "PIN>SCDFP": [
+   "PIN",
+   "SCDC",
+   "SCD",
+   "SCDFP"
+  ],
+  "SCDFP>MIN": [
+   "SCDFP",
+   "SCD",
+   "MIN"
+  ],
+  "PIN>SCDG": [
+   "PIN",
+   "SCDC",
+   "SCD",
+   "SCDG"
+  ],
+  "SCDFP>PIN": [
+   "SCDFP",
+   "SCD",
+   "SCDC",
+   "PIN"
+  ],
+  "PIN>SCDGP": [
+   "PIN",
+   "SCDC",
+   "SCD",
+   "SCDFP",
+   "SCDGP"
+  ],
+  "SCDFP>SBD": [
+   "SCDFP",
+   "SCD",
+   "SBD"
+  ],
+  "SBD>BN": [
+   "SBD",
+   "BN"
+  ],
+  "SCDFP>SBDC": [
+   "SCDFP",
+   "SCD",
+   "SBD",
+   "SBDC"
+  ],
+  "SBD>BPCK": [
+   "SBD",
+   "BPCK"
+  ],
+  "SCDFP>SBDF": [
+   "SCDFP",
+   "SCD",
+   "SBD",
+   "SBDF"
+  ],
+  "SBD>DF": [
+   "SBD",
+   "SCD",
+   "DF"
+  ],
+  "SCDFP>SBDFP": [
+   "SCDFP",
+   "SCD",
+   "SBD",
+   "SBDFP"
+  ],
+  "SBD>DFG": [
+   "SBD",
+   "SBDG",
+   "DFG"
+  ],
+  "SCDFP>SBDG": [
+   "SCDFP",
+   "SCD",
+   "SBD",
+   "SBDG"
+  ],
+  "SBD>GPCK": [
+   "SBD",
+   "SCD",
+   "GPCK"
+  ],
+  "SCDFP>SCD": [
+   "SCDFP",
+   "SCD"
+  ],
+  "SBD>IN": [
+   "SBD",
+   "SCDC",
+   "IN"
+  ],
+  "SCDFP>SCDC": [
+   "SCDFP",
+   "SCD",
+   "SCDC"
+  ],
+  "SBD>MIN": [
+   "SBD",
+   "SCD",
+   "MIN"
+  ],
+  "SCDFP>SCDF": [
+   "SCDFP",
+   "SCD",
+   "SCDF"
+  ],
+  "SBD>PIN": [
+   "SBD",
+   "SCDC",
+   "PIN"
+  ],
+  "SCDFP>SCDG": [
+   "SCDFP",
+   "SCD",
+   "SCDG"
+  ],
+  "SBD>SBDC": [
+   "SBD",
+   "SBDC"
+  ],
+  "SCDFP>SCDGP": [
+   "SCDFP",
+   "SCD",
+   "SCDFP",
+   "SCDGP"
+  ],
+  "SBD>SBDF": [
+   "SBD",
+   "SBDF"
+  ],
+  "SCDG>BN": [
+   "SCDG",
+   "SCD",
+   "SBD",
+   "BN"
+  ],
+  "SBD>SBDFP": [
+   "SBD",
+   "SBDFP"
+  ],
+  "SCDG>BPCK": [
+   "SCDG",
+   "SCD",
+   "GPCK",
+   "BPCK"
+  ],
+  "SBD>SBDG": [
+   "SBD",
+   "SBDG"
+  ],
+  "SCDG>DF": [
+   "SCDG",
+   "SCD",
+   "DF"
+  ],
+  "SBD>SCD": [
+   "SBD",
+   "SCD"
+  ],
+  "SCDG>DFG": [
+   "SCDG",
+   "DFG"
+  ],
+  "SBD>SCDC": [
+   "SBD",
+   "SCDC"
+  ],
+  "SCDG>GPCK": [
+   "SCDG",
+   "SCD",
+   "GPCK"
+  ],
+  "SBD>SCDF": [
+   "SBD",
+   "SCD",
+   "SCDF"
+  ],
+  "SCDG>IN": [
+   "SCDG",
+   "IN"
+  ],
+  "SBD>SCDFP": [
+   "SBD",
+   "SCD",
+   "SCDFP"
+  ],
+  "SCDG>MIN": [
+   "SCDG",
+   "SCD",
+   "MIN"
+  ],
+  "SBD>SCDG": [
+   "SBD",
+   "SCD",
+   "SCDG"
+  ],
+  "SCDG>PIN": [
+   "SCDG",
+   "SCD",
+   "SCDC",
+   "PIN"
+  ],
+  "SBD>SCDGP": [
+   "SBD",
+   "SCD",
+   "SCDFP",
+   "SCDGP"
+  ],
+  "SCDG>SBD": [
+   "SCDG",
+   "SCD",
+   "SBD"
+  ],
+  "SBDC>BN": [
+   "SBDC",
+   "SBD",
+   "SBDF",
+   "BN"
+  ],
+  "SCDG>SBDC": [
+   "SCDG",
+   "SCD",
+   "SBD",
+   "SBDC"
+  ],
+  "SBDC>BPCK": [
+   "SBDC",
+   "SBD",
+   "BPCK"
+  ],
+  "SCDG>SBDF": [
+   "SCDG",
+   "SCD",
+   "SBD",
+   "SBDF"
+  ],
+  "SBDC>DF": [
+   "SBDC",
+   "SBD",
+   "SCD",
+   "DF"
+  ],
+  "SCDG>SBDFP": [
+   "SCDG",
+   "SCD",
+   "SBD",
+   "SBDFP"
+  ],
+  "SBDC>DFG": [
+   "SBDC",
+   "SBD",
+   "SBDG",
+   "DFG"
+  ],
+  "SCDG>SBDG": [
+   "SCDG",
+   "SBDG"
+  ],
+  "SBDC>GPCK": [
+   "SBDC",
+   "SBD",
+   "SCD",
+   "GPCK"
+  ],
+  "SCDG>SCD": [
+   "SCDG",
+   "SCD"
+  ],
+  "SBDC>IN": [
+   "SBDC",
+   "SCDC",
+   "IN"
+  ],
+  "SCDG>SCDC": [
+   "SCDG",
+   "SCD",
+   "SCDC"
+  ],
+  "SBDC>MIN": [
+   "SBDC",
+   "SBD",
+   "SCD",
+   "MIN"
+  ],
+  "SCDG>SCDF": [
+   "SCDG",
+   "SCDF"
+  ],
+  "SBDC>PIN": [
+   "SBDC",
+   "SCDC",
+   "PIN"
+  ],
+  "SCDG>SCDFP": [
+   "SCDG",
+   "SCD",
+   "SCDFP"
+  ],
+  "SBDC>SBD": [
+   "SBDC",
+   "SBD"
+  ],
+  "SCDG>SCDGP": [
+   "SCDG",
+   "SCD",
+   "SCDFP",
+   "SCDGP",
+   "SCDG",
+   "SCDGP"
+  ],
+  "SBDC>SBDF": [
+   "SBDC",
+   "SBD",
+   "SBDF"
+  ],
+  "SCDGP>BN": [
+   "SCDGP",
+   "SCDFP",
+   "SCD",
+   "SBD",
+   "BN"
+  ],
+  "SBDC>SBDFP": [
+   "SBDC",
+   "SBD",
+   "SBDFP"
+  ],
+  "SCDGP>BPCK": [
+   "SCDGP",
+   "SCDFP",
+   "SCD",
+   "GPCK",
+   "BPCK"
+  ],
+  "SBDC>SBDG": [
+   "SBDC",
+   "SBD",
+   "SBDG"
+  ],
+  "SCDGP>DF": [
+   "SCDGP",
+   "SCDFP",
+   "SCD",
+   "DF"
+  ],
+  "SBDC>SCD": [
+   "SBDC",
+   "SBD",
+   "SCD"
+  ],
+  "SCDGP>DFG": [
+   "SCDGP",
+   "SCDG",
+   "DFG",
+   "SCDG",
+   "SCDGP",
+   "SCDFP",
+   "SCD",
+   "SCDG",
+   "DFG"
+  ],
+  "SBDC>SCDC": [
+   "SBDC",
+   "SCDC"
+  ],
+  "SCDGP>GPCK": [
+   "SCDGP",
+   "SCDFP",
+   "SCD",
+   "GPCK"
+  ],
+  "SBDC>SCDF": [
+   "SBDC",
+   "SBD",
+   "SCD",
+   "SCDF"
+  ],
+  "SCDGP>IN": [
+   "SCDGP",
+   "SCDFP",
+   "SCD",
+   "SCDC",
+   "IN"
+  ],
+  "SBDC>SCDFP": [
+   "SBDC",
+   "SBD",
+   "SCD",
+   "SCDFP"
+  ],
+  "SCDGP>MIN": [
+   "SCDGP",
+   "SCDFP",
+   "SCD",
+   "MIN"
+  ],
+  "SBDC>SCDG": [
+   "SBDC",
+   "SBD",
+   "SBDG",
+   "SCDG"
+  ],
+  "SCDGP>PIN": [
+   "SCDGP",
+   "SCDFP",
+   "SCD",
+   "SCDC",
+   "PIN"
+  ],
+  "SBDC>SCDGP": [
+   "SBDC",
+   "SBD",
+   "SCD",
+   "SCDFP",
+   "SCDGP"
+  ],
+  "SCDGP>SBD": [
+   "SCDGP",
+   "SCDFP",
+   "SCD",
+   "SBD"
+  ],
+  "SBDF>BN": [
+   "SBDF",
+   "BN"
+  ],
+  "SCDGP>SBDC": [
+   "SCDGP",
+   "SCDFP",
+   "SCD",
+   "SBD",
+   "SBDC"
+  ],
+  "SBDF>BPCK": [
+   "SBDF",
+   "SBD",
+   "BPCK"
+  ],
+  "SCDGP>SBDF": [
+   "SCDGP",
+   "SCDFP",
+   "SCD",
+   "SBD",
+   "SBDF"
+  ],
+  "SBDF>DF": [
+   "SBDF",
+   "DF"
+  ],
+  "SCDGP>SBDFP": [
+   "SCDGP",
+   "SCDFP",
+   "SCD",
+   "SBD",
+   "SBDFP"
+  ],
+  "SBDF>DFG": [
+   "SBDF",
+   "SBDG",
+   "DFG"
+  ],
+  "SCDGP>SBDG": [
+   "SCDGP",
+   "SCDFP",
+   "SCD",
+   "SBD",
+   "SBDG",
+   "SCDGP",
+   "SBDG"
+  ],
+  "SBDF>GPCK": [
+   "SBDF",
+   "SBD",
+   "SCD",
+   "GPCK"
+  ],
+  "SCDGP>SCD": [
+   "SCDGP",
+   "SCDFP",
+   "SCD"
+  ],
+  "SBDF>IN": [
+   "SBDF",
+   "SCDF",
+   "IN"
+  ],
+  "SCDGP>SCDC": [
+   "SCDGP",
+   "SCDFP",
+   "SCD",
+   "SCDC"
+  ],
+  "SBDF>MIN": [
+   "SBDF",
+   "SBD",
+   "SCD",
+   "MIN"
+  ],
+  "SCDGP>SCDF": [
+   "SCDGP",
+   "SCDFP",
+   "SCD",
+   "SCDF"
+  ],
+  "SBDF>PIN": [
+   "SBDF",
+   "SBD",
+   "SCDC",
+   "PIN"
+  ],
+  "SCDGP>SCDFP": [
+   "SCDGP",
+   "SCDFP",
+   "SCD",
+   "SCDFP"
+  ],
+  "SBDF>SBD": [
+   "SBDF",
+   "SBD"
+  ],
+  "SCDGP>SCDG": [
+   "SCDGP",
+   "SCDFP",
+   "SCD",
+   "SCDG",
+   "SCDGP",
+   "SCDG"
+  ]
+ },
+ "examples": {
+  "IN": [
+   {
+    "tty": "IN",
+    "rxcui": 6809,
+    "name": "metformin"
+   }
+  ],
+  "PIN": [
+   {
+    "tty": "PIN",
+    "rxcui": 235743,
+    "name": "metformin hydrochloride"
+   },
+   {
+    "tty": "IN",
+    "rxcui": 6809,
+    "name": "metformin",
+    "via": "form_of"
+   }
+  ],
+  "MIN": [
+   {
+    "tty": "MIN",
+    "rxcui": 1664314,
+    "name": "empagliflozin / metformin"
+   },
+   {
+    "tty": "IN",
+    "rxcui": 6809,
+    "name": "metformin",
+    "via": "has_part"
+   }
+  ],
+  "BN": [
+   {
+    "tty": "BN",
+    "rxcui": 1545659,
+    "name": "Jardiance"
+   },
+   {
+    "tty": "IN",
+    "rxcui": 1545653,
+    "name": "empagliflozin",
+    "via": "tradename_of"
+   }
+  ],
+  "SCDC": [
+   {
+    "tty": "SCDC",
+    "rxcui": 860974,
+    "name": "metformin hydrochloride 500 MG"
+   },
+   {
+    "tty": "IN",
+    "rxcui": 6809,
+    "name": "metformin",
+    "via": "has_ingredient"
+   }
+  ],
+  "SBDC": [
+   {
+    "tty": "SBDC",
+    "rxcui": 1545660,
+    "name": "empagliflozin 10 MG [Jardiance]"
+   },
+   {
+    "tty": "SCDC",
+    "rxcui": 1545654,
+    "name": "empagliflozin 10 MG",
+    "via": "tradename_of"
+   },
+   {
+    "tty": "IN",
+    "rxcui": 1545653,
+    "name": "empagliflozin",
+    "via": "has_ingredient"
+   }
+  ],
+  "SCDF": [
+   {
+    "tty": "SCDF",
+    "rxcui": 372803,
+    "name": "metformin Oral Tablet"
+   },
+   {
+    "tty": "IN",
+    "rxcui": 6809,
+    "name": "metformin",
+    "via": "has_ingredient"
+   }
+  ],
+  "SBDF": [
+   {
+    "tty": "SBDF",
+    "rxcui": 1545661,
+    "name": "empagliflozin Oral Tablet [Jardiance]"
+   },
+   {
+    "tty": "SCDF",
+    "rxcui": 1545657,
+    "name": "empagliflozin Oral Tablet",
+    "via": "tradename_of"
+   },
+   {
+    "tty": "IN",
+    "rxcui": 1545653,
+    "name": "empagliflozin",
+    "via": "has_ingredient"
+   }
+  ],
+  "SCDG": [
+   {
+    "tty": "SCDG",
+    "rxcui": 1161611,
+    "name": "metformin Pill"
+   },
+   {
+    "tty": "IN",
+    "rxcui": 6809,
+    "name": "metformin",
+    "via": "has_ingredient"
+   }
+  ],
+  "SBDG": [
+   {
+    "tty": "SBDG",
+    "rxcui": 1545663,
+    "name": "Jardiance Pill"
+   },
+   {
+    "tty": "BN",
+    "rxcui": 1545659,
+    "name": "Jardiance",
+    "via": "has_ingredient"
+   },
+   {
+    "tty": "IN",
+    "rxcui": 1545653,
+    "name": "empagliflozin",
+    "via": "tradename_of"
+   }
+  ],
+  "SCD": [
+   {
+    "tty": "SCD",
+    "rxcui": 861007,
+    "name": "metformin hydrochloride 500 MG Oral Tablet"
+   },
+   {
+    "tty": "SCDC",
+    "rxcui": 860974,
+    "name": "metformin hydrochloride 500 MG",
+    "via": "consists_of"
+   },
+   {
+    "tty": "IN",
+    "rxcui": 6809,
+    "name": "metformin",
+    "via": "has_ingredient"
+   }
+  ],
+  "SBD": [
+   {
+    "tty": "SBD",
+    "rxcui": 1545664,
+    "name": "empagliflozin 10 MG Oral Tablet [Jardiance]"
+   },
+   {
+    "tty": "SCDC",
+    "rxcui": 1545654,
+    "name": "empagliflozin 10 MG",
+    "via": "consists_of"
+   },
+   {
+    "tty": "IN",
+    "rxcui": 1545653,
+    "name": "empagliflozin",
+    "via": "has_ingredient"
+   }
+  ],
+  "GPCK": [
+   {
+    "tty": "GPCK",
+    "rxcui": 762675,
+    "name": "{21 (methylprednisolone 4 MG Oral Tablet) } Pack"
+   },
+   {
+    "tty": "SCD",
+    "rxcui": 259966,
+    "name": "methylprednisolone 4 MG Oral Tablet",
+    "via": "contains"
+   },
+   {
+    "tty": "SCDC",
+    "rxcui": 317427,
+    "name": "methylprednisolone 4 MG",
+    "via": "consists_of"
+   },
+   {
+    "tty": "IN",
+    "rxcui": 6902,
+    "name": "methylprednisolone",
+    "via": "has_ingredient"
+   }
+  ],
+  "BPCK": [
+   {
+    "tty": "BPCK",
+    "rxcui": 834023,
+    "name": "{21 (methylprednisolone 4 MG Oral Tablet [Medrol]) } Pack [Medrol Dosepak]"
+   },
+   {
+    "tty": "GPCK",
+    "rxcui": 762675,
+    "name": "{21 (methylprednisolone 4 MG Oral Tablet) } Pack",
+    "via": "tradename_of"
+   },
+   {
+    "tty": "SCD",
+    "rxcui": 259966,
+    "name": "methylprednisolone 4 MG Oral Tablet",
+    "via": "contains"
+   },
+   {
+    "tty": "SCDC",
+    "rxcui": 317427,
+    "name": "methylprednisolone 4 MG",
+    "via": "consists_of"
+   },
+   {
+    "tty": "IN",
+    "rxcui": 6902,
+    "name": "methylprednisolone",
+    "via": "has_ingredient"
+   }
+  ],
+  "SCDFP": [
+   {
+    "tty": "SCDFP",
+    "rxcui": 2646570,
+    "name": "metformin hydrochloride Oral Tablet"
+   },
+   {
+    "tty": "SCD",
+    "rxcui": 861007,
+    "name": "metformin hydrochloride 500 MG Oral Tablet",
+    "via": "inverse_isa"
+   },
+   {
+    "tty": "SCDC",
+    "rxcui": 860974,
+    "name": "metformin hydrochloride 500 MG",
+    "via": "consists_of"
+   },
+   {
+    "tty": "IN",
+    "rxcui": 6809,
+    "name": "metformin",
+    "via": "has_ingredient"
+   }
+  ],
+  "SBDFP": [
+   {
+    "tty": "SBDFP",
+    "rxcui": 2656735,
+    "name": "empagliflozin / metformin hydrochloride Oral Tablet [Synjardy]"
+   },
+   {
+    "tty": "SBD",
+    "rxcui": 1664321,
+    "name": "empagliflozin 5 MG / metformin hydrochloride 500 MG Oral Tablet [Synjardy]",
+    "via": "inverse_isa"
+   },
+   {
+    "tty": "SCDC",
+    "rxcui": 860974,
+    "name": "metformin hydrochloride 500 MG",
+    "via": "consists_of"
+   },
+   {
+    "tty": "IN",
+    "rxcui": 6809,
+    "name": "metformin",
+    "via": "has_ingredient"
+   }
+  ],
+  "SCDGP": [
+   {
+    "tty": "SCDGP",
+    "rxcui": 2661451,
+    "name": "metformin hydrochloride Pill"
+   },
+   {
+    "tty": "SCDFP",
+    "rxcui": 2646570,
+    "name": "metformin hydrochloride Oral Tablet",
+    "via": "inverse_isa"
+   },
+   {
+    "tty": "SCD",
+    "rxcui": 861007,
+    "name": "metformin hydrochloride 500 MG Oral Tablet",
+    "via": "inverse_isa"
+   },
+   {
+    "tty": "SCDC",
+    "rxcui": 860974,
+    "name": "metformin hydrochloride 500 MG",
+    "via": "consists_of"
+   },
+   {
+    "tty": "IN",
+    "rxcui": 6809,
+    "name": "metformin",
+    "via": "has_ingredient"
+   }
+  ],
+  "DF": [
+   {
+    "tty": "DF",
+    "rxcui": 317541,
+    "name": "Oral Tablet"
+   }
+  ],
+  "DFG": [
+   {
+    "tty": "DFG",
+    "rxcui": 1151133,
+    "name": "Pill"
+   }
+  ]
+ }
+}

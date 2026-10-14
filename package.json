@@ -1,0 +1,13 @@
+{
+  "name": "rxnorm-explorer",
+  "version": "1.0.0",
+  "description": "Explore RxNorm: term-type paths to the ingredient, drug-level graphs with SQL, and an RxNav-style browser.",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "server.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
