@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://rxnav.nlm.nih.gov; script-src 'sha256-JUpY90pu9pgNuDB9y+zkr5CDTQX1AW5u9kBPWxOZcF8='; style-src 'sha256-kljnlFMd8/zRIJAVu+9FCfVbe/iacOnfdf6s5++hMXU='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="generator" content="rxnorm-explorer"><meta name="rxnorm-start" content="">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWQ1ZmFkIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzBmNzY2ZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YzNhZWQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE1IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPCEtLSBhIHRocmVlLXN0ZXAgcGF0aCBlbmRpbmcgYXQgdGhlIGluZ3JlZGllbnQsIGRyYXduIGFzIGEgc21hbGwgZ3JhcGggLS0+CiAgPHBhdGggZD0iTTEzIDUwIEwyNyA1MCBMNDEgNTAiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii41NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIxMyIgY3k9IjUwIiByPSI0LjUiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iLjgiLz4KICA8Y2lyY2xlIGN4PSIyNyIgY3k9IjUwIiByPSI0LjUiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iLjgiLz4KICA8Y2lyY2xlIGN4PSI0NSIgY3k9IjUwIiByPSI3IiBmaWxsPSIjZjRjNTQyIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPHRleHQgeD0iMzIiIHk9IjM1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSGVsdmV0aWNhIE5ldWUsIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSI4MDAiIGxldHRlci1zcGFjaW5nPSItMS41IiBmaWxsPSIjZmZmZmZmIj5SeDwvdGV4dD4KPC9zdmc+Cg==">
+<title>RxNorm Explorer: RxNav search</title><style>:root {
+  --bg: #fbfbfa; --surface: #ffffff; --ink: #1d2126; --muted: #5d6673; --line: #dfe3e8;
+  --accent: #1f5fa8; --accent-soft: #e8f0fa; --gold: #b8860b; --edge: #9099a6; --edge-strong: #23272e;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+       font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); min-height: 100vh; }
+.sidebar { background: var(--surface); border-right: 1px solid var(--line); padding: 22px 20px 28px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+h1 { font-size: 22px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.01em; }
+h1 span { font-weight: 400; color: var(--muted); font-size: 17px; }
+h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 22px 0 8px; }
+.lede { margin: 0 0 18px; color: var(--muted); }
+.field { display: block; font-weight: 600; margin: 0 0 6px; border: 0; padding: 0; }
+fieldset.field { margin-top: 16px; }
+fieldset.field legend { padding: 0; margin-bottom: 6px; }
+select { width: 100%; font: inherit; padding: 9px 10px; border: 1px solid #b9c0ca; border-radius: 8px; background: var(--surface); color: var(--ink); }
+select:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #8fb7e6; outline-offset: 2px; }
+.choice { display: flex; gap: 8px; align-items: center; font-weight: 400; padding: 3px 0; cursor: pointer; }
+.help { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+code { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; background: #f1f3f5; padding: 1px 4px; border-radius: 4px; }
+.steps, .example, .routes, .legend { margin: 0; padding: 0; list-style: none; }
+.steps li, .example li { position: relative; padding: 0 0 12px 30px; font-size: 14px; }
+.steps li::before, .example li::before { content: attr(data-n); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.steps b { font-weight: 700; }
+.steps .rel, .routes .rel { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: var(--accent); }
+.steps small, .example small { display: block; color: var(--muted); font-size: 12.5px; }
+.example .tag { font-weight: 700; }
+.routes li { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 13.5px; cursor: default; background: var(--surface); }
+.routes li:hover, .routes li:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.routes .badge { display: inline-block; font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 10px; padding: 1px 8px; margin-left: 6px; }
+button { font: inherit; font-weight: 600; margin-top: 18px; width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button:hover { background: #184d89; }
+.legend li { display: flex; align-items: center; gap: 10px; font-size: 13.5px; padding: 3px 0; }
+.swatch { flex: none; width: 30px; height: 14px; display: inline-block; }
+.swatch.line { border-top: 2px solid var(--edge); height: 0; }
+.swatch.line.strong { border-top: 4px solid var(--edge-strong); }
+.swatch.ring { border-radius: 7px; border: 2px solid #555; background: #fff; }
+.swatch.ring.start { border: 3px solid var(--accent); }
+.swatch.ring.target { border: 3px solid var(--gold); background: #f4c542; }
+main { padding: 24px 28px 30px; min-width: 0; }
+.summary h2 { font-size: 21px; text-transform: none; letter-spacing: -0.01em; color: var(--ink); margin: 0 0 4px; }
+.summary p { margin: 0; color: var(--muted); }
+.stage { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: auto; }
+.stage svg { display: block; }
+.notice { margin-top: 18px; padding: 16px 18px; background: #fff8e6; border: 1px solid #ecd9a0; border-radius: 10px; }
+.notice ul { margin: 8px 0 0; padding-left: 20px; }
+footer { margin-top: 18px; color: var(--muted); font-size: 12.5px; max-width: 900px; }
+/* graph */
+.node rect { stroke: #5b6470; stroke-width: 1.4; }
+.node.start rect { stroke: var(--accent); stroke-width: 3.5; }
+.node.target rect { stroke: var(--gold); stroke-width: 3.5; }
+.node text { fill: #14171a; text-anchor: middle; }
+.node .tty { font-size: 17px; font-weight: 700; }
+.node .name { font-size: 12px; }
+.node .count { font-size: 11px; fill: #3d444d; }
+.node .flag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; fill: var(--accent); }
+.node.target .flag { fill: var(--gold); }
+.edge path { fill: none; stroke: var(--edge); stroke-width: 1.8; }
+.edge.default path { stroke: var(--edge-strong); stroke-width: 3.2; }
+.edge .plate { fill: #ffffff; stroke: var(--line); }
+.edge text { text-anchor: middle; font-size: 12px; fill: #2b3037; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.edge text.rows { font-size: 10.5px; fill: var(--muted); font-family: inherit; }
+.edge.lit path { stroke: #c2410c; }
+.edge.lit .plate { stroke: #c2410c; }
+.dimmed .edge:not(.lit) { opacity: 0.2; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); }
+  main { padding: 18px 16px 24px; }
+}
+
+/* tabs */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: -6px 0 20px; }
+.tabs button { width: auto; margin: 0; padding: 9px 16px; border: 0; border-bottom: 3px solid transparent; border-radius: 6px 6px 0 0;
+  background: transparent; color: var(--muted); font-weight: 600; }
+.tabs button:hover { background: var(--accent-soft); color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+body[data-tab="drugs"] .only-paths, body[data-tab="rxnav"] .only-paths { display: none; }
+body[data-tab="rxnav"] .sidebar label[for="tty"], body[data-tab="rxnav"] #tty, body[data-tab="rxnav"] #tty-help { display: none; }
+/* search forms */
+.search { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.search .control { display: flex; flex-direction: column; gap: 5px; min-width: 190px; }
+.search .control.grow { flex: 1 1 280px; }
+.search label { font-weight: 600; font-size: 14px; }
+.search input[type="search"] { font: inherit; padding: 9px 11px; border: 1px solid #b9c0ca; border-radius: 8px; background: var(--surface); color: var(--ink); width: 100%; }
+.search button { width: auto; margin: 0; padding: 9px 20px; }
+.choice.inline { padding-bottom: 9px; }
+.status { min-height: 1.4em; margin: 10px 0 4px; color: var(--muted); font-size: 13.5px; }
+.status.error { color: #b42318; }
+.matches { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; max-height: 148px; overflow: auto; }
+.matches button { width: auto; margin: 0; padding: 5px 10px; font-weight: 400; font-size: 13.5px; text-align: left; background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.matches button:hover { border-color: var(--accent); background: var(--accent-soft); }
+.matches button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.matches .id { color: var(--muted); font-size: 12px; margin-left: 6px; }
+.tagpill { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 10px; padding: 1px 7px; margin-left: 6px; background: #f1f3f5; color: #5d6673; }
+button.secondary { background: var(--surface); color: var(--accent); }
+button.secondary:hover { background: var(--accent-soft); }
+button.secondary:disabled { color: #9aa3ae; border-color: var(--line); cursor: not-allowed; background: var(--surface); }
+button.small { padding: 4px 12px; font-size: 13px; }
+.sqlbar { margin-top: 14px; }
+.sqlbar button { width: auto; margin: 0; }
+.sqlbox { margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.sqlhead { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); background: #f6f7f9; font-weight: 600; font-size: 13.5px; }
+.sqlhead button { width: auto; margin: 0; }
+.sqlbox pre { margin: 0; padding: 14px 16px; overflow: auto; max-height: 460px; font: 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: #1d2126; white-space: pre; }
+/* concept graph */
+.cnode rect { stroke: #5b6470; stroke-width: 1.4; }
+.cnode.start rect { stroke: var(--accent); stroke-width: 3.5; }
+.cnode.target rect { stroke: var(--gold); stroke-width: 3.5; }
+.cnode text { fill: #14171a; text-anchor: middle; }
+.cnode .tty { font-size: 15px; font-weight: 700; }
+.cnode .name { font-size: 11.5px; }
+.cnode .rxcui { font-size: 11px; fill: #3d444d; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.colhead { font-size: 12px; font-weight: 700; fill: #3d444d; text-anchor: middle; }
+.colhead.sub { font-weight: 400; fill: var(--muted); font-size: 11.5px; }
+.cedge { fill: none; stroke: var(--edge-strong); stroke-width: 2; }
+.relpill rect { fill: #ffffff; stroke: var(--line); }
+.relpill text { font-size: 12px; text-anchor: middle; fill: #2b3037; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.more { font-size: 12px; fill: var(--muted); text-anchor: middle; font-style: italic; }
+/* RxNav tab */
+.concept { border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 10px; background: var(--surface); padding: 12px 16px; margin-bottom: 16px; }
+.concept h3 { margin: 0 0 4px; font-size: 17px; }
+.concept p { margin: 0; color: var(--muted); font-size: 13.5px; }
+.concept a { color: var(--accent); }
+.rxgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.rxcol { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.rxcol > h3 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.rxbox { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.rxbox header { display: flex; justify-content: space-between; gap: 8px; padding: 7px 11px; font-weight: 700; font-size: 13.5px; border-bottom: 1px solid var(--line); }
+.rxbox header span.n { font-weight: 400; color: #3d444d; }
+.rxbox ul { list-style: none; margin: 0; padding: 4px; max-height: 232px; overflow: auto; }
+.rxbox li button { width: 100%; margin: 0; padding: 4px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font-weight: 400; font-size: 13px; text-align: left; }
+.rxbox li button:hover { background: var(--accent-soft); }
+.rxbox li button[aria-current="true"] { background: var(--accent-soft); font-weight: 700; }
+.rxbox li button.gone { color: #8a929d; text-decoration: line-through; }
+.rxbox .none { padding: 6px 11px 8px; color: #9aa3ae; font-size: 13px; }
+@media (max-width: 1100px) { .rxgrid { grid-template-columns: 1fr; } }
+
+/* ---------------------------------------------------------------- colour and polish */
+:root { --accent: #1d5fad; --accent-soft: #e6effa; --accent-ink: #164a87; --shadow: 0 1px 2px rgba(20, 30, 45, .06), 0 4px 14px rgba(20, 30, 45, .06); }
+body[data-tab="drugs"] { --accent: #0f766e; --accent-soft: #e2f4f1; --accent-ink: #0b5952; }
+body[data-tab="rxnav"] { --accent: #7c3aed; --accent-soft: #f0e9fe; --accent-ink: #5f27c4; }
+body { background: linear-gradient(180deg, #f4f6f9 0, #fbfbfa 320px); }
+.sidebar { border-top: 5px solid var(--accent); transition: border-color .2s; }
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.brand .mark { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 18px;
+  letter-spacing: -0.02em; background: linear-gradient(135deg, #1d5fad 0%, #0f766e 55%, #7c3aed 100%); box-shadow: var(--shadow); }
+.brand h1 { margin: 0; font-size: 20px; }
+.brand h1 span { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+h2 { color: var(--accent-ink); }
+.summary h2 { color: var(--ink); }
+
+.tabs { gap: 10px; border-bottom: 0; margin: 0 0 22px; padding: 6px; background: #eef1f5; border-radius: 14px; }
+.tabs button { flex: 1 1 0; display: grid; grid-template-columns: auto 1fr; column-gap: 9px; align-items: center; text-align: left;
+  padding: 10px 14px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--ink); font-size: 15px; transition: background .15s, box-shadow .15s, color .15s; }
+.tabs button small { grid-column: 2; font-weight: 400; font-size: 12px; color: var(--muted); }
+.tabs .dot { width: 11px; height: 11px; border-radius: 50%; grid-row: 1 / span 2; background: var(--tab); box-shadow: 0 0 0 4px var(--tab-soft); }
+#tab-paths { --tab: #1d5fad; --tab-soft: #d9e6f7; }
+#tab-drugs { --tab: #0f766e; --tab-soft: #d3ece8; }
+#tab-rxnav { --tab: #7c3aed; --tab-soft: #e6dbfc; }
+.tabs button:hover { background: var(--tab-soft); color: var(--ink); }
+.tabs button[aria-selected="true"] { background: var(--tab); color: #fff; border-color: var(--tab); border-bottom-color: var(--tab); box-shadow: var(--shadow); }
+.tabs button[aria-selected="true"] small { color: rgba(255, 255, 255, .88); }
+.tabs button[aria-selected="true"] .dot { background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, .28); }
+.tabs button:focus-visible { outline: 3px solid var(--tab-soft); outline-offset: 2px; }
+
+button:hover { background: var(--accent-ink); }
+button.secondary:hover { background: var(--accent-soft); }
+.search { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); }
+.search input[type="search"]:focus-visible, select:focus-visible { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+.stage, .sqlbox, .rxbox, .concept { box-shadow: var(--shadow); }
+.stage { border-radius: 14px; }
+.summary { margin-top: 4px; }
+.matches { margin-top: 2px; }
+.matches button { border-radius: 999px; padding: 5px 13px; }
+.sqlhead { background: var(--accent-soft); color: var(--accent-ink); }
+.sqlbox pre { background: #fcfcfd; }
+.concept { border-left-color: var(--accent); }
+.rxcol > h3 { color: var(--accent-ink); }
+.rxbox header { color: #14171a; }
+.elsewhere { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 16px; padding: 12px 14px; border: 1px solid var(--line);
+  border-left: 5px solid var(--accent); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
+.elsewhere .label { font-size: 14px; margin-right: 4px; }
+.elsewhere button { width: auto; margin: 0; border-radius: 999px; }
+.elsewhere .id { color: var(--muted); font-size: 12px; margin-left: 7px; font-weight: 400; }
+.steps li::before, .example li::before { background: var(--accent-soft); color: var(--accent-ink); }
+.notice { border-radius: 12px; box-shadow: var(--shadow); }
+footer { padding-top: 14px; border-top: 1px solid var(--line); }
+@media (max-width: 760px) { .tabs { flex-direction: column; } .tabs button small { display: none; } }
+
+/* Drug types: results table and the picked concept */
+body[data-tab="drugs"] .sidebar label[for="tty"], body[data-tab="drugs"] #tty, body[data-tab="drugs"] #tty-help { display: none; }
+.results { margin: 4px 0 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); max-height: 340px; overflow: auto; }
+.results table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.results caption { caption-side: top; text-align: left; padding: 10px 14px; font-weight: 600; color: var(--accent-ink); background: var(--accent-soft); }
+.results th { position: sticky; top: 0; background: #f6f7f9; text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 8px 14px; border-bottom: 1px solid var(--line); }
+.results td { padding: 7px 14px; border-top: 1px solid #eef0f3; vertical-align: top; }
+.results tr.first td { border-top: 1px solid var(--line); }
+.results tbody tr:hover { background: #f8fafc; }
+.results tbody tr.on { background: var(--accent-soft); }
+.results td.pick { width: 54px; text-align: center; }
+.results td.pick input { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+.results td.type { white-space: nowrap; }
+.results td.type span { color: var(--muted); font-size: 12.5px; }
+.results td.name label { cursor: pointer; }
+.results td.num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; white-space: nowrap; }
+.results td.muted { color: #8a929d; }
+.picked { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0 0 18px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line);
+  border-left: 5px solid var(--accent); border-radius: 10px; box-shadow: var(--shadow); }
+.picked .fact { display: flex; flex-direction: column; min-width: 0; }
+.picked .k { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.picked .v { font-weight: 700; font-size: 15px; overflow-wrap: anywhere; }
+button.linklike { width: auto; margin: 0 0 0 8px; padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; text-decoration: underline; font-size: inherit; }
+button.linklike:hover { background: none; color: var(--accent-ink); }
+
+/* The hidden attribute must win over any display rule above. */
+[hidden] { display: none !important; }
+
+/* RxNav search: the knowledge graph under the boxes. Orange marks what is pointed at or clicked. */
+:root { --hot: #d97757; }
+.rxbox li { display: flex; align-items: flex-start; gap: 2px; border-radius: 6px; }
+.rxbox li button { flex: 1; min-width: 0; }
+.kg-tick { flex: none; width: 14px; height: 14px; margin: 7px 0 0 6px; accent-color: var(--accent); cursor: pointer; }
+.kg-tick:disabled { cursor: default; }
+.rxbox.lit { border-color: var(--hot); box-shadow: 0 0 0 2px var(--hot); }
+.rxbox li.lit, .rxbox li.lit button { background: #fbe9e2; }
+.kg { margin-top: 26px; }
+.kg-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.kg-bar .count { color: var(--muted); font-size: 13.5px; }
+.kg-bar .zoom { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.kg-bar output { min-width: 3.2em; text-align: center; color: var(--muted); font-size: 13px; }
+.kg button.small { width: auto; margin: 0; }
+.kg-key { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+.kg-key button { width: auto; margin: 0; display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 400; }
+.kg-key button:hover { background: var(--accent-soft); }
+.kg-key button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.kg-key button.lit { border-color: var(--hot); background: var(--hot); color: #14171a; }
+.kg-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(20, 23, 26, .3); }
+.kg .stage { height: max(420px, 74vh); margin-top: 10px; display: flex; }
+.kg-pad { margin: auto; flex: none; }
+.kg-node, .kg-edge { cursor: pointer; outline: none; }
+.kg-node circle { stroke: #5b6470; stroke-width: 1.4; }
+.kg-node.target circle { stroke: var(--gold); stroke-width: 3.5; }
+.kg-node.start circle { stroke: var(--accent); stroke-width: 3.5; }
+.kg-node.loose circle { stroke-width: 2.5; stroke-dasharray: 5 4; }
+.kg-node.lit circle, .kg-node:focus-visible circle { stroke: var(--hot); stroke-width: 5; }
+.kg-node text { fill: #14171a; text-anchor: middle; font-size: 11.5px; font-weight: 600; pointer-events: none; }
+.kg-node text.code { font-size: 10.5px; font-weight: 400; }
+.kg-edge .line { fill: none; stroke: var(--edge); stroke-width: 1.5; }
+.kg-edge .grab { fill: none; stroke: transparent; stroke-width: 14; }
+.kg-edge.lit .line, .kg-edge:focus-visible .line { stroke: var(--hot); stroke-width: 2.8; }
+.kg marker.plain path { fill: var(--edge); }
+.kg marker.hot path { fill: var(--hot); }
+.kg-word { font-size: 10.5px; text-anchor: middle; fill: #2b3037; stroke: #fff; stroke-width: 4; paint-order: stroke; cursor: pointer; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.kg-big { font-size: 21px; font-weight: 600; text-anchor: middle; fill: #14171a; stroke: #fff; stroke-width: 7; paint-order: stroke; pointer-events: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.kg .dim { opacity: .13; }
+.kg-explain { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; min-height: 32px; color: var(--muted); font-size: 13.5px; }
+.kg-tip { position: fixed; z-index: 9; left: 0; top: 0; width: max-content; max-width: min(330px, calc(100vw - 16px)); pointer-events: none; padding: 9px 13px; border-radius: 10px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-left: 5px solid var(--hot); box-shadow: 0 6px 22px rgba(20, 30, 45, .2); font-size: 13.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.kg-tip b { display: block; }
+.kg-tip span { color: var(--muted); }
+
+/* Only for the page the skill makes: the tab on its own, without the app's sidebar and tab strip. */
+main { max-width: 1500px; margin: 0 auto; }
+.brand { margin-bottom: 18px; }
+#notices p { margin: 0 0 6px; }
+#check { width: auto; margin: 6px 0 0; }
+#checks { margin: 8px 0 0; padding-left: 20px; }
+#checks .bad { color: #b42318; font-weight: 600; }
+</style></head>
+<body data-tab="rxnav"><main>
+<div class="brand"><span class="mark" aria-hidden="true">Rx</span><h1>RxNorm Explorer<span>RxNav search: everything related to a drug</span></h1></div>
+<section id="panel-rxnav" aria-label="RxNav search">
+<form id="rn-form" class="search">
+<div class="control grow">
+<label for="rn-q">Drug name or RXCUI</label>
+<input id="rn-q" type="search" autocomplete="off" spellcheck="false" placeholder="for example: metformin, Jardiance, 860975">
+</div>
+<button type="submit">Search</button>
+</form>
+<p id="rn-status" class="status" role="status"></p>
+<ul id="rn-matches" class="matches" aria-label="Matching concepts"></ul>
+<div id="rn-concept" class="concept" hidden></div>
+<div id="rn-grid" class="rxgrid"></div>
+<section id="kg" class="kg" aria-labelledby="kg-title">
+<header class="summary">
+<h2 id="kg-title">Knowledge graph</h2>
+<p>Tick an item in the boxes to show it here, or untick it to take it out. Click its name to centre on it.</p>
+</header>
+<p class="status"><span id="kg-status" role="status"></span><button id="kg-between" class="linklike" type="button" hidden>Add what lies between</button><button id="kg-retry" class="linklike" type="button" hidden>Try again</button></p>
+<div id="kg-tools">
+<div class="kg-bar">
+<button id="kg-all" class="secondary small" type="button">Show all</button>
+<button id="kg-basics" class="secondary small" type="button">Just the basics</button>
+<span id="kg-count" class="count"></span>
+<div class="zoom">
+<button id="kg-out" class="secondary small" type="button" aria-label="Zoom out">−</button>
+<output id="kg-pct"></output>
+<button id="kg-in" class="secondary small" type="button" aria-label="Zoom in">+</button>
+<button id="kg-fit" class="secondary small" type="button">Fit</button>
+<button id="kg-reset" class="secondary small" type="button" title="Fit the graph and clear the highlight">Reset</button>
+</div>
+</div>
+<div id="kg-key" class="kg-key" role="group" aria-label="Color key: click a type to highlight it"></div>
+</div>
+<div id="kg-stage" class="stage"></div>
+<div id="kg-explain" class="kg-explain"><span id="kg-explain-text"></span><button id="kg-centre" class="secondary small" type="button" hidden>Centre on this</button></div>
+<div id="kg-tip" class="kg-tip" role="tooltip" hidden><b id="kg-tip-name"></b><span id="kg-tip-text"></span></div>
+</section>
+</section>
+<footer id="notices">
+<p><b>Not medical advice.</b> This page shows names and codes only. Ask a pharmacist or clinician about taking a medicine.</p>
+<p>What you type here is sent to NLM's public RxNav service, and nowhere else. Don't type patient details.</p>
+<p id="release"></p>
+<p>This product uses publicly available data from the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product.</p>
+<p>Keep one copy of this page open at a time, so that it stays within NLM's limit on questions per second.</p>
+<button id="check" class="secondary small" type="button">Check this browser</button>
+<ul id="checks"></ul>
+</footer>
+</main><noscript>This page needs JavaScript.</noscript><script>// The explorer page's logic: ask RxNav, find a medicine, list its relatives, work out the links, and place the circles.
+// No page code here, so it can be tested on its own. Every name, code and link comes from a RxNav reply.
+const ExplorerCore = (() => {
+  const BASE = 'https://rxnav.nlm.nih.gov/REST';  // NLM says this address will change in early 2027
+  const PER_SECOND = 15, KEEP = 12 * 3600e3, LIMIT = 45, SAVED = 'rxnorm-explorer:';  // NLM allows 20 a second, and advises keeping replies 12 to 24 hours
+  const RELATIONS = ['has_boss', 'consists_of', 'contains', 'has_dose_form', 'has_doseformgroup', 'form_of', 'has_ingredient', 'has_ingredients', 'isa',
+    'has_part', 'has_precise_ingredient', 'quantified_form_of', 'reformulation_of', 'tradename_of'];
+  const INVERSE = ['boss_of', 'constitutes', 'contained_in', 'dose_form_of', 'doseformgroup_of', 'has_form', 'ingredient_of', 'ingredients_of', 'inverse_isa',
+    'part_of', 'precise_ingredient_of', 'has_quantified_form', 'reformulated_to', 'has_tradename'];
+  // Which types each relationship can join. It only decides what to ask: links come from the replies, and a pair left without a name gets every question.
+  const JOINS = {has_boss: 'SCDFP>IN SCDFP>PIN', consists_of: 'SBD>SBDC SBD>SCDC SCD>SCDC', contains: 'BPCK>SBD BPCK>SCD GPCK>SCD',
+    has_dose_form: 'BPCK>DF GPCK>DF SBD>DF SBDF>DF SCD>DF SCDF>DF', has_doseformgroup: 'SBDG>DFG SCDG>DFG', form_of: 'PIN>IN SBDFP>SBDF SCDFP>SCDF SCDGP>SCDG',
+    has_ingredient: 'SBD>BN SBDC>BN SBDF>BN SBDG>BN SCDC>IN SCDF>IN SCDG>IN', has_ingredients: 'SCD>MIN',
+    isa: 'DF>DFG SBD>SBDF SBD>SBDFP SBD>SBDG SBDF>SBDG SCD>SCDF SCD>SCDFP SCD>SCDG SCDF>SCDG SCDFP>SCDGP', has_part: 'MIN>IN MIN>PIN',
+    has_precise_ingredient: 'BN>PIN SCDC>PIN', quantified_form_of: 'SBD>SBD SCD>SCD', reformulation_of: 'BN>BN',
+    tradename_of: 'BN>IN BPCK>GPCK SBD>SCD SBDC>SCDC SBDF>SCDF SBDFP>SCDFP SBDG>SCDG SBDG>SCDGP'};
+  const JOIN = new Set(Object.entries(JOINS).flatMap(([r, v]) => v.split(' ').map(p => `${r} ${p}`)));
+  // Type: name, color, and column in the graph. Generic is left, brands are right.
+  const BOXES = {IN: ['Ingredient', '#F4C542', 2], PIN: ['Precise ingredient', '#F7A072', 2], MIN: ['Multiple ingredients', '#EDDEA4', 2], BN: ['Brand name', '#C9A0DC', 4],
+    SCDC: ['Clinical drug component', '#A8D0E6', 0], SBDC: ['Branded drug component', '#D5B8E8', 4], SCD: ['Clinical drug', '#5DA5DA', 1], GPCK: ['Generic pack', '#60BD68', 1],
+    SBD: ['Branded drug', '#B276B2', 3], BPCK: ['Branded pack', '#3D9970', 3], SCDF: ['Clinical drug form', '#9ADBC5', 0], SBDF: ['Branded drug form', '#C7E8B5', 4],
+    SCDFP: ['Clinical drug form, precise', '#F4B6C2', 0], SBDFP: ['Branded drug form, precise', '#F9D5DC', 4], SCDG: ['Clinical dose form group', '#7FCDBB', 0],
+    SBDG: ['Branded dose form group', '#B5E2A8', 4], SCDGP: ['Clinical dose form group, precise', '#EFA6B6', 0], DF: ['Dose form', '#D3D3D3', 2], DFG: ['Dose form group', '#B8B8B8', 2]};
+  const SHOWN_IN = {SCDFP: 'SCDF(P)', SBDFP: 'SBDF(P)', SCDGP: 'SCDG(P)'};  // where RxNav's website puts the types it has no box for
+  const LEAVES = new Set(['DF', 'DFG']);  // unrelated medicines share these, so they never count as the way two items connect
+
+  class Stop extends Error {}
+
+  async function live(path) {
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 30000);
+    try {
+      const reply = await fetch(`${BASE}/${path}`, {signal: stop.signal, credentials: 'omit', referrerPolicy: 'no-referrer'});
+      if (!reply.ok) throw new Error(`it answered ${reply.status}`);
+      return await reply.json();
+    } finally { clearTimeout(timer); }
+  }
+
+  class RxNav {
+    constructor({fetch = live, store = null, now = Date.now, wait = ms => new Promise(done => setTimeout(done, ms))} = {}) {
+      Object.assign(this, {_fetch: fetch, _store: store, _now: now, _wait: wait, _next: 0, _asked: new Map()});
+    }
+
+    async ask(path) {
+      let problem;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const now = this._now(), turn = Math.max(now, this._next);
+        this._next = turn + 1000 / PER_SECOND;
+        await this._wait(turn - now + attempt * 1000);
+        try {
+          const reply = await this._fetch(path);
+          if (reply && typeof reply === 'object' && !Array.isArray(reply)) return reply;
+          problem = "the reply wasn't in the expected form";
+        } catch (e) { problem = e.message; }
+      }
+      throw new Stop(`RxNav didn't answer (${problem}). Check the internet connection, then try again.`);
+    }
+
+    release() {  // always asked for live, so saved replies of two releases never mix
+      this._release ??= this.ask('version.json').then(r => { if (!r.version) throw new Stop("RxNav didn't say which RxNorm release it holds."); return String(r.version); })
+        .catch(e => { this._release = null; throw e; });
+      return this._release;
+    }
+
+    get(path) {
+      if (!this._asked.has(path)) this._asked.set(path, this._get(path).catch(e => { this._asked.delete(path); throw e; }));
+      return this._asked.get(path);
+    }
+
+    async _get(path) {
+      if (!this._store) return this.ask(path);
+      const key = `${SAVED}${await this.release()}:${path}`;
+      try { const old = JSON.parse(this._store.getItem(key)); if (old && this._now() - old.at < KEEP) return old.reply; } catch { /* unreadable: ask again */ }
+      const reply = await this.ask(path);
+      try { this._store.setItem(key, JSON.stringify({at: this._now(), reply})); } catch { this.forget(); }  // the store is full: saving only saves time
+      return reply;
+    }
+
+    forget() {
+      try { Array.from({length: this._store.length}, (_, i) => this._store.key(i)).filter(k => k?.startsWith(SAVED)).forEach(k => this._store.removeItem(k)); } catch { /* nothing to clear */ }
+    }
+  }
+
+  const items = group => (group?.conceptGroup || []).flatMap(g => g.conceptProperties || []).map(c => ({rxcui: c.rxcui, tty: c.tty, name: c.name}));
+  const order = (a, b) => { const x = a.name.toLowerCase(), y = b.name.toLowerCase(); return x < y ? -1 : x > y ? 1 : a.rxcui - b.rxcui; };
+
+  async function details(nav, ids) {
+    const replies = await Promise.all(ids.map(i => nav.get(`rxcui/${encodeURIComponent(i)}/historystatus.json`)));
+    return replies.flatMap((reply, k) => {
+      const {attributes: a = {}, metaData: m = {}} = reply.rxcuiStatusHistory || {};
+      return a.name && a.tty && m.source === 'RXNORM' && m.status && m.status !== 'UNKNOWN' ? [{rxcui: ids[k], tty: a.tty, name: a.name, retired: m.status !== 'Active'}] : [];
+    });
+  }
+
+  // The one item with this RxCUI or exact name, or a list of choices. Never a guess.
+  async function find(nav, typed) {
+    const text = String(typed).trim().split(/\s+/).join(' ');
+    if (!text) throw new Stop("Type a medicine's name or its RxCUI.");
+    if (/^\d+$/.test(text)) {
+      const [item] = await details(nav, [text]);
+      if (!item) throw new Stop(`RxNav has no RxNorm item with the RxCUI ${text}.`);
+      return {item};
+    }
+    const name = encodeURIComponent(text), exact = await details(nav, (await nav.get(`rxcui.json?name=${name}&search=0`)).idGroup?.rxnormId || []);
+    if (exact.length) return exact.length === 1 ? {item: exact[0]} : {choices: exact, exact: true};
+    const close = (await nav.get(`approximateTerm.json?term=${name}&maxEntries=20`)).approximateGroup?.candidate || [];
+    const choices = await details(nav, [...new Set(close.map(c => c.rxcui))].slice(0, 5));
+    if (!choices.length) throw new Stop(`RxNav has nothing called "${text}", and nothing close to it.`);
+    return {choices};
+  }
+
+  // Everything RxNav lists for an item, itself included, by RxCUI.
+  async function family(nav, item) {
+    const all = items((await nav.get(`rxcui/${item.rxcui}/allrelated.json`)).allRelatedGroup).filter(i => BOXES[i.tty]).sort(order);
+    const found = new Map(all.map(i => [i.rxcui, i]));
+    if (![...found.keys()].some(i => i !== item.rxcui)) throw new Stop(`RxNav lists nothing related to ${item.name}.`);
+    if (!found.has(item.rxcui)) found.set(item.rxcui, item);
+    return found;
+  }
+
+  const basics = (start, found) => { const ids = [start.rxcui, ...[...found.values()].filter(i => (i.tty === 'IN' || i.tty === 'PIN') && i.rxcui !== start.rxcui).map(i => i.rxcui)]; return ids.length > LIMIT ? [start.rxcui] : ids; };
+  const opening = (start, found) => found.size <= LIMIT ? [...found.keys()] : basics(start, found);
+
+  class Links {
+    constructor(nav, found) { Object.assign(this, {nav, found, near: new Map(), to: new Map()}); }
+    leaf(i) { return LEAVES.has(this.found.get(i).tty); }
+
+    // What an item links to, by any relationship. Not asked for dose forms: thousands of medicines share one.
+    async _near(i) {
+      if (!this.near.has(i)) this.near.set(i, new Set(items((await this.nav.get(`rxcui/${i}/related.json?rela=${[...RELATIONS, ...INVERSE].join('+')}`)).relatedGroup).map(x => x.rxcui)));
+    }
+    async _named(a, r) {  // one relationship at a time: asked for several, RxNav doesn't say which one matched
+      if (!this.to.has(`${a} ${r}`)) this.to.set(`${a} ${r}`, items((await this.nav.get(`rxcui/${a}/related.json?rela=${r}`)).relatedGroup).map(x => x.rxcui));
+    }
+
+    // Get every link between these items. If a call fails, it stops, and what was loaded stays.
+    async load(ids, progress = () => {}) {
+      let done = 0, total = 0;
+      const run = async jobs => { total += jobs.length; progress(done, total); const all = await Promise.allSettled(jobs.map(j => j().then(() => progress(++done, total)))); const bad = all.find(x => x.status === 'rejected'); if (bad) throw bad.reason; };
+      await run(ids.filter(i => !this.leaf(i) && !this.near.has(i)).map(i => () => this._near(i)));
+      const joined = (a, b) => (this.leaf(a) && this.leaf(b)) || this.near.get(a)?.has(b) || this.near.get(b)?.has(a), type = i => this.found.get(i).tty;
+      const asks = new Set();
+      for (const a of ids) for (const b of ids) if (a !== b && joined(a, b)) for (const r of RELATIONS) if (JOIN.has(`${r} ${type(a)}>${type(b)}`)) asks.add(`${a} ${r}`);
+      const ask = keys => run([...keys].filter(k => !this.to.has(k)).map(k => () => this._named(...k.split(' '))));
+      await ask(asks);
+      const named = new Set(this.edges(ids).flatMap(e => [`${e.from} ${e.to}`, `${e.to} ${e.from}`])), rest = new Set();
+      for (const a of ids) for (const b of ids) if (a !== b && !named.has(`${a} ${b}`) && (this.near.get(a)?.has(b) || this.near.get(b)?.has(a))) RELATIONS.forEach(r => rest.add(`${a} ${r}`));
+      await ask(rest);
+    }
+
+    edges(ids) {
+      const has = new Set(ids);
+      return ids.flatMap(a => RELATIONS.flatMap(r => (this.to.get(`${a} ${r}`) || []).filter(b => b !== a && has.has(b)).map(b => ({from: a, to: b, type: r}))));
+    }
+
+    // The items on a shortest way from this item to one of `goal`, or null. It looks only among what RxNav listed.
+    async between(id, goal) {
+      if (this.leaf(id)) {  // start from the forms that use it, because what a dose form links to is far too long a list
+        const kinds = this.found.get(id).tty === 'DF' ? ['SCDF', 'SBDF', 'GPCK', 'BPCK'] : ['SCDG', 'SBDG'], users = [...this.found.values()].filter(i => kinds.includes(i.tty)).slice(0, 60).map(i => i.rxcui);
+        await Promise.all(users.map(i => this._near(i)));
+        for (const i of users) if (this.near.get(i).has(id)) { const way = goal.has(i) ? [] : await this.between(i, goal); if (way) return [i, ...way]; }
+        return null;
+      }
+      const came = new Map([[id, null]]);
+      let level = [id];
+      for (let depth = 0; depth < 5 && level.length && level.length <= 60; depth++) {
+        await Promise.all(level.map(i => this._near(i)));
+        for (const i of level) if ([...this.near.get(i)].some(x => goal.has(x))) { const way = []; for (let at = i; at !== id; at = came.get(at)) way.push(at); return way; }
+        const next = [];
+        for (const i of level) for (const x of this.near.get(i)) if (this.found.has(x) && !came.has(x) && !this.leaf(x)) { came.set(x, i); next.push(x); }
+        level = next.sort((a, b) => order(this.found.get(a), this.found.get(b)));
+      }
+      return null;
+    }
+  }
+
+  // What the links connect to the start, never passing through a dose form.
+  function reached(start, found, edges) {
+    const near = new Map(), seen = new Set([start]), todo = [start];
+    for (const e of edges) for (const [a, b] of [[e.from, e.to], [e.to, e.from]]) (near.get(a) || near.set(a, []).get(a)).push(b);
+    while (todo.length) { const a = todo.pop(); if (a !== start && LEAVES.has(found.get(a).tty)) continue; for (const b of near.get(a) || []) if (!seen.has(b)) { seen.add(b); todo.push(b); } }
+    return seen;
+  }
+
+  // The words inside a circle: up to three short lines, then the type and code. The layout below is the knowledge-graph skill's (kg_viz.py), step by step.
+  function lines(label, sub = '') {
+    const out = [], pack = word => {  // a long word breaks after a hyphen, or anywhere if it has none
+      const got = [];
+      for (let part of word.split(/(?<=\w\w-)(?=\w\w)/)) {
+        while (part.length > 13) { got.push(part.slice(0, 13)); part = part.slice(13); }
+        if (part && got.length && got.at(-1).length + part.length <= 13) got[got.length - 1] += part; else if (part) got.push(part);
+      }
+      return got;
+    };
+    for (const word of label.split(/\s+/).filter(Boolean)) {
+      const parts = word.length > 13 ? word.match(/[./_]*[^./_]+[/_]*|[./_]+/g).flatMap(pack) : [word];
+      parts.forEach((part, i) => { const space = i || !out.length ? '' : ' '; if (out.length && out.at(-1).length + space.length + part.length <= 13) out[out.length - 1] += space + part; else out.push(part); });
+    }
+    if (out.length > 3) { out.length = 3; out[2] = out[2].slice(0, 12) + '…'; }
+    return sub ? [...out, sub.length <= 16 ? sub : sub.slice(0, 15) + '…'] : out;
+  }
+
+  function layout(nodes, edges) {
+    const COLUMN = 235, GAP = 30, MARGIN = 70, at = new Map(nodes.map((n, i) => [n.id, i])), pairs = edges.map(e => [at.get(e.from), at.get(e.to)]);
+    const used = [...new Set(nodes.map(n => n.column))].sort((a, b) => a - b), col = nodes.map(n => used.indexOf(n.column)), top = used.length - 1;
+    const labels = nodes.map(n => lines(n.label, n.sub)), size = labels.map(ls => Math.max(36, Math.max(...ls.map(t => t.length)) * 3.4 + 7, ls.length * 9 + 6));
+    const cells = used.map((_, c) => col.flatMap((x, i) => x === c ? [i] : [])), links = [], routes = [], sum = v => v.reduce((a, b) => a + b, 0);
+    for (const [a, b] of pairs) {  // a long link gets an invisible stop in every column between its ends
+      const [lo, hi] = col[a] <= col[b] ? [a, b] : [b, a], chain = [lo];
+      for (let c = col[lo] + 1; c < col[hi]; c++) { size.push(9); col.push(c); cells[c].push(size.length - 1); chain.push(size.length - 1); }
+      chain.push(hi);
+      chain.slice(1).forEach((q, i) => { if (col[chain[i]] !== col[q]) links.push([chain[i], q]); });
+      routes.push(lo === a ? chain : chain.reverse());
+    }
+    const near = size.map(() => []);
+    for (const [p, q] of links) { near[p].push(q); near[q].push(p); }
+    const crossings = () => {
+      const rank = [], by = used.map(() => []);
+      cells.forEach(ids => ids.forEach((i, k) => { rank[i] = k; }));
+      for (const [p, q] of links) { const [a, b] = col[p] < col[q] ? [p, q] : [q, p]; by[col[a]].push([rank[a], rank[b]]); }
+      let n = 0;
+      for (const v of by) for (let i = 0; i < v.length; i++) for (let j = i + 1; j < v.length; j++) if ((v[i][0] - v[j][0]) * (v[i][1] - v[j][1]) < 0) n++;
+      return n;
+    };
+    let best = crossings(), order = cells.map(v => [...v]);
+    for (let turn = 0; turn < 24; turn++) {  // reorder each column by the average place of its neighbors; keep the tidiest result
+      const side = turn % 2 ? 1 : -1;
+      for (let k = 0; k < top; k++) {
+        const c = side < 0 ? k + 1 : top - 1 - k, rank = new Map(cells[c + side].map((i, k) => [i, (k + .5) / cells[c + side].length]));
+        const key = new Map(cells[c].map((i, k) => { const m = near[i].filter(j => rank.has(j)).map(j => rank.get(j)); return [i, [m.length ? sum(m) / m.length : (k + .5) / cells[c].length, k]]; }));
+        cells[c].sort((a, b) => key.get(a)[0] - key.get(b)[0] || key.get(a)[1] - key.get(b)[1]);
+      }
+      const n = crossings();
+      if (n < best) { best = n; order = cells.map(v => [...v]); }
+    }
+    const y = size.map(() => 0);
+    const settle = (ids, want) => {  // move a column towards where it wants to be, in the same order and without circles touching
+      const offs = [0], blocks = [];
+      ids.slice(1).forEach((q, i) => offs.push(offs[i] + size[ids[i]] + size[q] + GAP));
+      ids.forEach((i, k) => {
+        blocks.push([want(i) - offs[k], 1]);
+        while (blocks.length > 1 && blocks.at(-2)[0] > blocks.at(-1)[0]) { const b = blocks.pop(), a = blocks.pop(); blocks.push([(a[0] * a[1] + b[0] * b[1]) / (a[1] + b[1]), a[1] + b[1]]); }
+      });
+      const flat = blocks.flatMap(([v, n]) => Array(n).fill(v));
+      ids.forEach((i, k) => { y[i] = flat[k] + offs[k]; });
+    };
+    order.forEach(ids => settle(ids, () => 0));
+    for (let turn = 0; turn < 20; turn++) for (let k = 0; k <= top; k++) { const ids = order[turn % 2 ? top - k : k], want = new Map(ids.map(i => [i, near[i].length ? sum(near[i].map(j => y[j])) / near[i].length : y[i]])); settle(ids, i => want.get(i)); }
+    // Inside a column, a link between two circles that aren't next to each other bows out to the side; leave it room.
+    const reach = used.map(() => 0), bows = new Map(), twins = new Map(), twin = ([a, b]) => a < b ? `${a} ${b}` : `${b} ${a}`;
+    pairs.forEach((pair, k) => {
+      const [a, b] = pair, t = twin(pair);
+      if (!twins.has(t)) twins.set(t, []);
+      twins.get(t).push(k);
+      if (col[a] !== col[b]) return;
+      const ids = order[col[a]], [i, j] = [ids.indexOf(a), ids.indexOf(b)].sort((p, q) => p - q);
+      if (j - i > 1) { bows.set(k, Math.max(...ids.slice(i, j + 1).map(x => size[x])) + 26 + 16 * bows.size); reach[col[a]] = Math.max(reach[col[a]], bows.get(k)); }
+    });
+    const widest = c => Math.max(...order[c].map(i => size[i])), xs = [MARGIN + widest(0)];
+    for (let c = 1; c <= top; c++) xs.push(xs[c - 1] + Math.max(COLUMN, reach[c - 1] + widest(c) + 70));
+    const low = Math.min(...y.map((v, i) => v - size[i])) - 40;
+    y.forEach((v, i) => { y[i] = v - low; });
+    const paths = routes.map((chain, k) => {
+      let pts = chain.map(i => [xs[col[i]], y[i]]);
+      const group = twins.get(twin(pairs[k]));
+      if (bows.has(k)) { const [[x0, y0], [, y1]] = pts, x = x0 + bows.get(k); pts = [pts[0], [x, y0 + (y1 - y0) * .2], [x, y0 + (y1 - y0) * .8], pts[1]]; }
+      else if (group.length > 1) {  // several links between the same two circles fan out
+        const shift = (group.indexOf(k) - (group.length - 1) / 2) * 30, [[x0, y0], [x1, y1]] = [pts[0], pts.at(-1)].sort((p, q) => p[0] - q[0] || p[1] - q[1]), long = Math.hypot(x1 - x0, y1 - y0);
+        if (pts.length === 2) pts.splice(1, 0, [(x0 + x1) / 2, (y0 + y1) / 2]);
+        pts = pts.map((p, i) => i && i < pts.length - 1 ? [p[0] - (y1 - y0) / long * shift, p[1] + (x1 - x0) / long * shift] : p);
+      }
+      return pts;
+    });
+    return {w: Math.max(...xs.map((x, c) => x + Math.max(widest(c), reach[c]))) + MARGIN, h: Math.max(...y.map((v, i) => v + size[i])) + 40,
+      nodes: nodes.map((n, i) => ({...n, x: xs[col[i]], y: y[i], r: size[i], lines: labels[i]})), edges: edges.map((e, k) => ({...e, a: pairs[k][0], b: pairs[k][1], pts: paths[k]}))};
+  }
+
+  // One smooth curve per link, and a place for its words that is clear of circles and earlier words where possible. Then the picture is moved so that
+  // the space above and below is the same.
+  function trace(g) {
+    const placed = [], N = g.nodes;
+    const curve = e => {
+      const p = e.pts.map(q => [...q]), n = p.length, cut = (a, b, d) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [a[0] + (b[0] - a[0]) / l * d, a[1] + (b[1] - a[1]) / l * d]; };
+      [p[0], p[n - 1]] = [cut(p[0], p[1], N[e.a].r + 1), cut(p[n - 1], p[n - 2], N[e.b].r + 4)];
+      const seg = p.slice(1).map((c, i) => { const b = p[i], a = p[i - 1] || b, d = p[i + 2] || c; return [b, [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6], [c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6], c]; });
+      const spot = (s, u) => [0, 1].map(k => (1 - u) ** 3 * s[0][k] + 3 * (1 - u) ** 2 * u * s[1][k] + 3 * (1 - u) * u * u * s[2][k] + u ** 3 * s[3][k]), half = e.type.length * 3.4;
+      let best = null;
+      for (const f of [.5, .42, .58, .34, .66, .26, .74]) {
+        const z = Math.min(f * seg.length, seg.length - .03), s = seg[Math.floor(z)], mid = spot(s, z % 1), q = spot(s, z % 1 + .02), dx = q[0] - mid[0], dy = q[1] - mid[1], l = Math.hypot(dx, dy) || 1;
+        const dots = Array.from({length: 9}, (_, k) => [mid[0] + dx / l * half * (k - 4) / 4, mid[1] + dy / l * half * (k - 4) / 4]);
+        let turn = Math.atan2(dy, dx) * 180 / Math.PI;
+        turn += turn > 90 ? -180 : turn < -90 ? 180 : 0;
+        const hits = dots.filter(([x, y]) => placed.some(o => Math.hypot(o[0] - x, o[1] - y) < 13) || N.some(o => Math.hypot(o.x - x, o.y - y) < o.r + 3)).length;
+        if (!best || hits < best.hits) best = {hits, mid, turn, dots};
+        if (!hits) break;
+      }
+      placed.push(...best.dots);
+      const a = best.turn * Math.PI / 180, tilt = Math.abs(Math.sin(a)) * half, ys = [best.mid[1] - tilt - 14 * Math.cos(a), best.mid[1] + tilt, ...seg.flatMap(s => Array.from({length: 21}, (_, k) => spot(s, k / 20)[1]))];
+      return {...e, ys, mid: best.mid, turn: best.turn, d: `M${seg[0][0]}` + seg.map(s => `C${s[1]} ${s[2]} ${s[3]}`).join('')};
+    };
+    let drawn = g.edges.map(curve);
+    const ys = [...N.flatMap(n => [n.y - n.r, n.y + n.r]), ...drawn.flatMap(e => e.ys)], from = Math.min(...ys), up = from - 40;
+    N.forEach(n => { n.y -= up; });
+    g.edges.forEach(e => e.pts.forEach(q => { q[1] -= up; }));
+    placed.length = 0;
+    drawn = g.edges.map(curve);
+    return {w: g.w, h: Math.max(...ys) - from + 80, nodes: N, edges: drawn};
+  }
+
+  return {lines, layout, trace, BASE, LIMIT, RELATIONS, INVERSE, BOXES, SHOWN_IN, LEAVES, Stop, RxNav, find, details, family, basics, opening, Links, reached};
+})();
+if (typeof module !== 'undefined') module.exports = ExplorerCore;
+
+// The page the skill makes is the app's RxNav search tab. Here, live RxNav answers what the app's server would have answered.
+(() => {
+  const C = ExplorerCore, NS = 'http://www.w3.org/2000/svg', $ = (id) => document.getElementById(id);
+  let store = null, earlier = 0;
+  try { store = localStorage; earlier = Object.keys(store).filter((k) => k.startsWith('rxnorm-explorer:')).length; } catch { /* this browser doesn't save for pages opened from disk */ }
+  const nav = new C.RxNav({store});
+
+  function svgEl(name, attrs, parent, text) {
+    const node = document.createElementNS(NS, name);
+    Object.entries(attrs || {}).forEach(([key, value]) => node.setAttribute(key, value));
+    if (text !== undefined) node.textContent = text;
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+  function htmlEl(tag, className, text, parent) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+  const clear = (node) => node.replaceChildren(), fmt = (n) => Number(n).toLocaleString('en-US');
+  const shaped = (item) => ({rxcui: Number(item.rxcui), tty: item.tty, name: item.name, suppress: item.retired ? 'O' : 'N'});
+
+  async function search(text) {
+    const {item, choices, exact} = await C.find(nav, text);
+    if (item) return {query: text, concepts: [shaped(item)]};
+    return {query: text, concepts: choices.map(shaped), choose: exact ? `RxNav has ${choices.length} concepts called "${text}". Which one do you mean?` : `RxNav has nothing called exactly "${text}". Do you mean one of these?`};
+  }
+  async function related(rxcui) {
+    const [item] = await C.details(nav, [rxcui]);
+    if (!item) throw new C.Stop(`RxNav has no RxNorm concept with the RXCUI ${rxcui}.`);
+    if (item.retired) throw new C.Stop(`${item.name} (RXCUI ${rxcui}) is retired in RxNorm, so RxNav lists nothing current for it. Search for its ingredient or brand instead.`);
+    const found = [...(await C.family(nav, item)).values()];
+    nav.release().then((release) => { $('release').textContent = `RxNorm release shown: ${release}.`; }).catch(() => {});
+    return {concept: shaped(item), activeOnly: true, nav, groups: Object.entries(C.BOXES).map(([tty, [short, colour]]) => ({tty, short, colour, concepts: found.filter((x) => x.tty === tty).map(shaped)}))};
+  }
+  async function getJson(url) {
+    const {pathname, searchParams} = new URL(url, 'https://page.invalid');
+    return pathname.endsWith('/search') ? search(searchParams.get('q')) : related(searchParams.get('rxcui'));
+  }
+  window.RxApp = {NS, svgEl, htmlEl, clear, getJson, fmt};
+
+  // Can this browser ask RxNav every kind of question, from a page opened from disk?
+  async function check() {
+    const calls = {'Release date': 'version.json', 'Exact name': 'rxcui.json?name=Janumet&search=0', 'Close names': 'approximateTerm.json?term=janumett&maxEntries=20', 'Name and status': 'rxcui/1372738/historystatus.json',
+      'Everything listed': 'rxcui/1372738/allrelated.json', 'One relationship': 'rxcui/1372738/related.json?rela=tradename_of', 'All relationships': `rxcui/1372738/related.json?rela=${[...C.RELATIONS, ...C.INVERSE].join('+')}`};
+    const fresh = new C.RxNav(), out = $('checks'), line = (ok, text) => htmlEl('li', ok ? '' : 'bad', `${ok ? 'Works' : 'Doesn\'t work'}: ${text}`, out);
+    $('check').disabled = true; clear(out);
+    for (const [what, path] of Object.entries(calls)) { let bad = ''; try { await fresh.get(path); } catch (e) { bad = ` ${e.message}`; } line(!bad, what + bad); }
+    let saves = false;
+    try { store.setItem('rxnorm-explorer-check', '1'); saves = store.getItem('rxnorm-explorer-check') === '1'; store.removeItem('rxnorm-explorer-check'); } catch { /* it doesn't save */ }
+    line(saves, 'Saving replies for 12 hours (without it, the page still works, but asks again each time)');
+    htmlEl('li', '', `Saved replies found when this page opened: ${earlier}`, out);
+    $('check').disabled = false;
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const box = $('rn-q'), example = box.placeholder.replace(/^for example: /, '').split(',')[0];
+    // Tab in an empty box takes the first example. The next Tab moves on as usual.
+    box.addEventListener('keydown', (ev) => { if (ev.key === 'Tab' && !ev.shiftKey && !ev.ctrlKey && !ev.altKey && !ev.metaKey && !box.value) { ev.preventDefault(); box.value = example; } });
+    $('check').addEventListener('click', check);
+    const first = document.querySelector('meta[name=rxnorm-start]').content;
+    if (first) { box.value = first; window.RxNavTab.search(first); }
+  });
+})();
+
+'use strict';
+// The knowledge graph under the boxes on the RxNav search tab: which items are ticked, and the picture of how they link.
+// graph-core.js places the circles; this file draws them in the app's own look. Text is only ever inserted as text.
+(function () {
+  const C = ExplorerCore;
+  const { svgEl, htmlEl, clear } = window.RxApp;
+  const $ = (id) => document.getElementById(id);
+  const all = (query) => [...document.querySelectorAll(query)];
+  const FULL = 1.25;   // the scale shown as 100%
+  const BIG = 21;      // the size of .kg-big: twice .kg-word
+  const OLD = 'An older version of the app is still running, so the graph has no links to draw. Stop the app (Ctrl+C in its window), start it again, then reload this page.';
+  const STATUS = { O: 'Obsolete', E: 'Suppressed' };
+
+  // found: every item in the boxes. shown: what the graph holds. wanted: what the ticks ask for, until its links have arrived.
+  // live: the links come from RxNav, a few at a time (the skill's page), and not all at once from the server (the app).
+  // sel, over: what is clicked and pointed at.
+  let live = false, wanted = new Set(), turn = 0, again = null;
+  let start = null, found = new Map(), links = null, shown = new Set(), linked = new Set(), edges = [];
+  let types = new Map(), ticks = new Map(), picture = null, sel = null, over = null, zoom = null, centreOn = null, cut = [];
+
+  const titled = (text) => text.replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
+  const key = (edge) => `${edge.from} ${edge.type} ${edge.to}`;
+  const sentence = (edge) => `${found.get(edge.from).name} ${edge.type} ${found.get(edge.to).name}`;
+  function about(id) {
+    const item = found.get(id);
+    return `Type: ${item.tty} (${titled(types.get(item.tty).short)}). RXCUI ${id}.${STATUS[item.suppress] ? ` ${STATUS[item.suppress]}.` : ''}${linked.has(id) ? '' : ' Not connected in this view.'}`;
+  }
+  function say(text, offer = [], retry = null) { $('kg-status').textContent = text; cut = offer; $('kg-between').hidden = offer.length === 0; again = retry; $('kg-retry').hidden = !retry; }
+  function busy(on) { $('kg').setAttribute('aria-busy', String(on)); }
+
+  // A tick for one row of a box. rxnav.js puts it there while it builds the boxes.
+  function tick(concept, row) {
+    const id = String(concept.rxcui), box = htmlEl('input', 'kg-tick', undefined, row);
+    box.type = 'checkbox'; box.dataset.rxcui = id; box.title = 'Show in the graph';
+    box.setAttribute('aria-label', `Show ${concept.name} in the graph`);
+    box.addEventListener('change', () => { const next = new Set(wanted); if (box.checked) next.add(id); else next.delete(id); change(next); });
+    row.addEventListener('pointerover', () => light({ n: id }));
+    row.addEventListener('pointerleave', () => light(null));
+    ticks.set(id, { box, row });
+  }
+  const reset = () => { ticks = new Map(); };
+
+  function show(view, onCentre) {
+    const items = view.groups.flatMap((group) => group.concepts).map((concept) => ({ ...concept, rxcui: String(concept.rxcui) }));
+    items.sort((a, b) => { const x = a.name.toLowerCase(), y = b.name.toLowerCase(); return x < y ? -1 : x > y ? 1 : a.rxcui - b.rxcui; });
+    found = new Map(items.map((item) => [item.rxcui, item]));
+    types = new Map(view.groups.map((group) => [group.tty, group]));
+    start = found.get(String(view.concept.rxcui));
+    centreOn = onCentre; sel = over = zoom = null; shown = new Set(); hideTip();
+    live = Boolean(view.nav); turn += 1; busy(false);
+    const drawable = Boolean(start && (view.links || live));
+    $('kg').hidden = false; $('kg-tools').hidden = $('kg-stage').hidden = $('kg-explain').hidden = !drawable;
+    $('kg-title').textContent = `How ${view.concept.name} connects`;
+    if (!drawable) {
+      picture = null; clear($('kg-stage')); clear($('kg-key'));
+      ticks.forEach(({ box }) => { box.disabled = true; box.checked = false; });
+      say(view.links === undefined && !live ? OLD : start ? 'There are too many related concepts to draw. Centre on something more specific.' : 'There is nothing current to draw for this concept.');
+      return;
+    }
+    const note = found.size > C.LIMIT ? `There are ${found.size} concepts in the boxes, and the graph holds at most ${C.LIMIT}. It opens with just the basics: tick what you want to add.` : '';
+    links = new C.Links(view.nav || null, found);
+    if (live) { apply(new Set([start.rxcui])); change(C.opening(start, found), note); return; }
+    found.forEach((_, id) => links.near.set(id, new Set()));
+    view.links.forEach(({ from, to, type }) => {
+      const a = String(from), b = String(to), name = `${a} ${type}`;
+      links.near.get(a).add(b); links.near.get(b).add(a);
+      if (!links.to.has(name)) links.to.set(name, []);
+      links.to.get(name).push(b);
+    });
+    change(C.opening(start, found), note);
+  }
+
+  // No drug yet, or nothing found: the area stays, and says what to do.
+  function empty() {
+    turn += 1; busy(false);
+    picture = null; start = null; clear($('kg-stage')); clear($('kg-key')); hideTip();
+    $('kg').hidden = false; $('kg-tools').hidden = $('kg-stage').hidden = $('kg-explain').hidden = true;
+    $('kg-title').textContent = 'Knowledge graph';
+    say('Search for a drug above to see how it connects, for example Janumet.');
+  }
+
+  function change(ids, note = '') {
+    const next = new Set(ids).add(start.rxcui);
+    if (next.size > C.LIMIT) { sync(); say(`That would make ${next.size} circles, and the graph holds at most ${C.LIMIT}. Untick something first, or add fewer.`); return; }
+    if (!live) { apply(next, note); return; }
+    wanted = next; sync();
+    job(async (current) => {
+      await links.load([...found.keys()].filter((id) => next.has(id)), (n, of) => { if (current() && of) say(`Loading links: ${n} of ${of}…`); });
+      if (current()) apply(next, note);
+    }, () => change(next, note));
+  }
+  // Waits for RxNav. If a newer job starts, this one's result is dropped; if it fails, the graph stays as it was.
+  async function job(work, retry) {
+    const mine = ++turn, current = () => mine === turn;
+    busy(true);
+    try { await work(current); } catch (error) {
+      if (current()) { wanted = new Set(shown); sync(); say(`Nothing changed in the graph. ${error.message}`, [], retry); }
+    }
+    if (current()) busy(false);
+  }
+  function apply(next, note = '') {
+    const ids = [...found.keys()].filter((id) => next.has(id));
+    shown = new Set(ids); wanted = new Set(ids); edges = links.edges(ids); linked = C.reached(start.rxcui, found, edges);
+    if (sel && ((sel.n && !shown.has(sel.n)) || (sel.e && !edges.some((edge) => key(edge) === sel.e)) || (sel.k && !ids.some((id) => found.get(id).tty === sel.k)))) sel = null;
+    over = null; hideTip(); sync(); draw();
+    const loose = ids.filter((id) => !linked.has(id));
+    say(note || (loose.length ? `${loose.length === 1 ? `${found.get(loose[0]).name} is` : `${loose.length} items are`} not connected to ${start.name} in this view, so ${loose.length === 1 ? 'it has' : 'they have'} a dashed ring.` : ''), loose);
+  }
+  function sync() {
+    ticks.forEach(({ box }, id) => { box.checked = wanted.has(id); box.disabled = id === start.rxcui; });
+    $('kg-count').textContent = `${wanted.size} of ${found.size} in the graph`;
+  }
+  function addBetween() {
+    const ids = cut;
+    say('Looking for what lies between…');
+    return job(async (current) => {
+      const next = new Set(shown);
+      for (const id of ids) { const way = await links.between(id, linked); if (!current()) return; (way || []).forEach((step) => next.add(step)); }
+      if (next.size === shown.size) say(`No short way to ${start.name} was found.`); else change(next);
+    }, () => { cut = ids; addBetween(); });
+  }
+
+  // ---------------------------------------------------------------- the picture
+  function draw() {
+    const stage = $('kg-stage'), ids = [...shown];
+    picture = C.trace(C.layout(ids.map((id) => { const item = found.get(id); return { id, tty: item.tty, label: item.name, sub: `${item.tty} ${id}`, column: C.BOXES[item.tty][2] }; }), edges));
+    clear(stage);
+    const pad = htmlEl('div', 'kg-pad', undefined, stage);
+    const svg = svgEl('svg', { viewBox: `0 0 ${picture.w} ${picture.h}`, role: 'group', 'aria-label': `What RxNorm links to ${start.name}` }, pad);
+    const defs = svgEl('defs', {}, svg);
+    ['plain', 'hot'].forEach((name) => {
+      const marker = svgEl('marker', { id: `kg-${name}`, class: name, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto' }, defs);
+      svgEl('path', { d: 'M0,0 L10,5 L0,10 z' }, marker);
+    });
+    picture.edges.forEach((edge) => {
+      const group = svgEl('g', { class: 'kg-edge', 'data-e': key(edge), tabindex: 0, role: 'button', 'aria-label': sentence(edge) }, svg);
+      svgEl('path', { class: 'grab', d: edge.d }, group);
+      svgEl('path', { class: 'line', d: edge.d, 'marker-end': 'url(#kg-plain)' }, group);
+    });
+    picture.nodes.forEach((node) => {
+      const kind = `${node.id === start.rxcui ? ' start' : ''}${node.tty === 'IN' ? ' target' : ''}${linked.has(node.id) ? '' : ' loose'}`;
+      const group = svgEl('g', { class: `kg-node${kind}`, 'data-n': node.id, tabindex: 0, role: 'button', 'aria-label': `${node.label}. ${about(node.id)}` }, svg);
+      svgEl('circle', { cx: node.x, cy: node.y, r: node.r, fill: types.get(node.tty).colour }, group);
+      node.lines.forEach((line, i) => svgEl('text', { class: i === node.lines.length - 1 ? 'code' : 'name', x: node.x, y: node.y + (i - (node.lines.length - 1) / 2) * 13 + 4 }, group, line));
+    });
+    picture.edges.forEach((edge) => svgEl('text', { class: 'kg-word', 'data-w': key(edge), x: edge.mid[0], y: edge.mid[1], dy: -3.6, transform: `rotate(${edge.turn} ${edge.mid[0]} ${edge.mid[1]})` }, svg, edge.type));
+    svgEl('text', { id: 'kg-big', class: 'kg-big' }, svg);   // last, so it lies on top
+
+    const chips = $('kg-key');
+    clear(chips);
+    Object.keys(C.BOXES).forEach((tty) => {
+      const members = [...found.values()].filter((item) => item.tty === tty);
+      if (!members.length) return;
+      const count = members.filter((item) => shown.has(item.rxcui)).length, chip = htmlEl('button', '', undefined, chips);
+      chip.type = 'button'; chip.dataset.k = tty;
+      chip.title = `${tty}: ${titled(types.get(tty).short)}, ${count} of ${members.length} shown`;
+      chip.setAttribute('aria-label', chip.title);
+      htmlEl('span', 'kg-dot', undefined, chip).style.setProperty('background', types.get(tty).colour);
+      chip.appendChild(document.createTextNode(`${tty} ${count}/${members.length}`));
+      chip.addEventListener('click', () => pick({ k: tty }));
+    });
+    paint(); fit();
+  }
+
+  // What is clicked stays lit, and what is pointed at lights up on top of it: circle, row, box and key.
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  function members(what) {
+    if (!what) return [];
+    if (what.n) return [what.n];
+    if (what.e) { const [from, , to] = what.e.split(' '); return [from, to]; }
+    return [...shown].filter((id) => found.get(id).tty === what.k);
+  }
+  function paint() {
+    if (!picture) return;
+    const chosen = new Set(members(sel)), pointed = members(over), hot = new Set([...chosen, ...pointed]);
+    const lit = new Set((over ? pointed : [...chosen]).map((id) => found.get(id).tty));
+    if (sel && sel.k) lit.add(sel.k);
+    const near = edges.filter((edge) => !sel || (sel.e ? key(edge) === sel.e : chosen.has(edge.from) || chosen.has(edge.to)));
+    const bright = new Set(near.map(key)), beside = new Set([...chosen, ...near.flatMap((edge) => [edge.from, edge.to])]);
+    all('#kg-stage [data-n]').forEach((o) => { o.classList.toggle('lit', hot.has(o.dataset.n)); o.classList.toggle('dim', Boolean(sel) && !beside.has(o.dataset.n)); });
+    all('#kg-stage [data-e]').forEach((o) => {
+      const on = Boolean(over && over.e === o.dataset.e) || (Boolean(sel) && bright.has(o.dataset.e));
+      o.classList.toggle('lit', on); o.classList.toggle('dim', !bright.has(o.dataset.e));
+      o.lastChild.setAttribute('marker-end', `url(#kg-${on ? 'hot' : 'plain'})`);
+    });
+    all('#kg-stage [data-w]').forEach((o) => o.classList.toggle('dim', !bright.has(o.dataset.w)));
+    all('#kg-key button').forEach((o) => { o.classList.toggle('lit', lit.has(o.dataset.k)); o.setAttribute('aria-pressed', String(Boolean(sel && sel.k === o.dataset.k))); });
+    all('#rn-grid .rxbox').forEach((o) => o.classList.toggle('lit', lit.has(o.dataset.tty)));
+    ticks.forEach(({ row }, id) => row.classList.toggle('lit', pointed.includes(id) || Boolean(sel && !sel.k && chosen.has(id))));
+    $('kg-explain-text').textContent = !sel ? 'Point at a circle or a line to see what it is. Click it to highlight its links.'
+      : sel.n ? `${found.get(sel.n).name}. ${about(sel.n)}`
+        : sel.e ? `${sentence(edges.find((edge) => key(edge) === sel.e))}.`
+          : `${sel.k}, ${titled(types.get(sel.k).short)}: ${[...chosen].map((id) => found.get(id).name).join('; ') || 'none in the graph'}.`;
+    $('kg-centre').hidden = !(sel && sel.n && sel.n !== start.rxcui);
+  }
+  // The label of the line pointed at, twice as large, level, and just above the cursor (x and y are its place on the screen).
+  // It stays inside the part of the picture that is in view, so all of it can be read.
+  function magnify(what, x, y) {
+    const big = $('kg-big'), edge = what && what.e && edges.find((item) => key(item) === what.e);
+    if (!big) return;
+    big.textContent = edge ? edge.type : '';
+    if (!edge) return;
+    const scale = fit(), svg = stage.querySelector('svg').getBoundingClientRect(), view = stage.getBoundingClientRect();
+    const half = edge.type.length * BIG * 0.31 + 8;   // a letter of this font is about 0.6 of its size wide
+    const left = Math.max(0, (view.left - svg.left) / scale), right = Math.min(picture.w, (view.right - svg.left) / scale), top = Math.max(0, (view.top - svg.top) / scale);
+    const wide = right - left > 2 * half;
+    big.setAttribute('x', Math.max((wide ? left : 0) + half, Math.min((wide ? right : picture.w) - half, (x - svg.left) / scale)));
+    big.setAttribute('y', Math.max(top + BIG, (y - svg.top - 12) / scale));
+  }
+  function light(what) { if (!same(what, over)) { over = what; paint(); if (!what) magnify(null); } }
+  function pick(what) { sel = same(sel, what) ? null : what; paint(); }
+  function hideTip() { $('kg-tip').hidden = true; }
+  function showTip(what, x, y) {
+    magnify(what, x, y);
+    const tip = $('kg-tip'), edge = what.e && edges.find((item) => key(item) === what.e);
+    $('kg-tip-name').textContent = edge ? sentence(edge) : found.get(what.n).name;
+    $('kg-tip-text').textContent = edge ? live ? `From RxNav: rxcui/${edge.from}/related.json?rela=${edge.type}` : `From rxnrel: rxcui2 ${edge.from}, rela ${edge.type}, rxcui1 ${edge.to}.` : about(what.n);
+    tip.hidden = false;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = `${Math.max(8, x + 14 + w > window.innerWidth - 8 ? x - 14 - w : x + 14)}px`;
+    tip.style.top = `${Math.max(8, y + 16 + h > window.innerHeight - 8 ? y - 12 - h - (edge ? BIG * fit() * 1.3 : 0) : y + 16)}px`;
+  }
+
+  // ---------------------------------------------------------------- pointer, keyboard and zoom
+  const stage = $('kg-stage');
+  const target = (event) => { const o = event.target.closest && event.target.closest('[data-n],[data-e],[data-w]'); return o ? (o.dataset.n ? { n: o.dataset.n } : { e: o.dataset.e || o.dataset.w }) : null; };
+  stage.addEventListener('pointermove', (event) => { const what = target(event); light(what); if (what) showTip(what, event.clientX, event.clientY); else hideTip(); });
+  stage.addEventListener('pointerleave', () => { light(null); hideTip(); });
+  stage.addEventListener('click', (event) => { const what = target(event); if (what) pick(what); else if (sel) { sel = null; paint(); } });
+  stage.addEventListener('focusin', (event) => { const what = target(event); if (!what || !event.target.matches(':focus-visible')) return; const b = event.target.getBoundingClientRect(); light(what); showTip(what, b.left + b.width / 2, b.top + b.height / 2); });
+  stage.addEventListener('focusout', () => { light(null); hideTip(); });
+  stage.addEventListener('keydown', (event) => { const what = target(event); if (what && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); pick(what); } });
+  window.addEventListener('scroll', hideTip, true);
+  window.addEventListener('keydown', (event) => { if (event.key === 'Escape') hideTip(); });
+
+  // zoom is null while the whole graph fits the frame.
+  function fit() {
+    const svg = stage.querySelector('svg');
+    if (!svg || !picture) return 1;
+    const scale = zoom || Math.max(0.05, Math.min(FULL, (stage.clientWidth - 2) / picture.w, (stage.clientHeight - 2) / picture.h));
+    svg.setAttribute('width', picture.w * scale); svg.setAttribute('height', picture.h * scale);
+    $('kg-pct').textContent = `${Math.round((scale / FULL) * 100)}%`;
+    return scale;
+  }
+  function zoomAt(scale, x, y) {
+    const svg = stage.querySelector('svg');
+    if (!svg) return;
+    const a = svg.getBoundingClientRect(), u = (x - a.left) / a.width, v = (y - a.top) / a.height;
+    zoom = Math.max(0.1, Math.min(4, scale)); fit(); hideTip();
+    const b = svg.getBoundingClientRect();
+    stage.scrollLeft += b.left + u * b.width - x; stage.scrollTop += b.top + v * b.height - y;
+  }
+  const step = (factor) => { const b = stage.getBoundingClientRect(); zoomAt(fit() * factor, b.left + b.width / 2, b.top + b.height / 2); };
+  stage.addEventListener('wheel', (event) => {
+    if (!event.ctrlKey && !event.metaKey) return;
+    event.preventDefault();
+    zoomAt(fit() * Math.exp(-Math.max(-25, Math.min(25, event.deltaY * (event.deltaMode ? 16 : 1))) * 0.01), event.clientX, event.clientY);
+  }, { passive: false });
+  window.addEventListener('resize', fit);
+  $('kg-in').addEventListener('click', () => step(1.2));
+  $('kg-out').addEventListener('click', () => step(1 / 1.2));
+  $('kg-fit').addEventListener('click', () => { zoom = null; fit(); });
+  $('kg-reset').addEventListener('click', () => { sel = null; zoom = null; paint(); fit(); hideTip(); });
+  $('kg-retry').addEventListener('click', () => { if (again) again(); });
+  $('kg-all').addEventListener('click', () => change(found.keys()));
+  $('kg-basics').addEventListener('click', () => change(C.basics(start, found)));
+  $('kg-between').addEventListener('click', addBetween);
+  $('kg-centre').addEventListener('click', () => { if (sel && sel.n) centreOn(Number(sel.n)); });
+
+  window.RxGraph = { reset, tick, show, fit, empty, OLD };
+  empty();
+}());
+
+'use strict';
+// The "RxNav search" tab: find a concept, and list everything related to it in boxes. rxgraph.js draws the graph under them.
+// The rxnorm-knowledge-graph skill uses this same file, with live RxNav in place of the server. All text is inserted with textContent.
+
+(function () {
+  const { htmlEl, clear, getJson, fmt } = window.RxApp;
+  const $ = (id) => document.getElementById(id);
+  const STATUS = { N: 'Active', O: 'Obsolete', E: 'Suppressed' };
+
+  function setStatus(id, text, isError) {
+    $(id).textContent = text || '';
+    $(id).classList.toggle('error', Boolean(isError));
+  }
+  function statusPill(parent, suppress) {
+    if (suppress && suppress !== 'N') htmlEl('span', 'tagpill', STATUS[suppress] || suppress, parent);
+  }
+
+  const COLUMNS = [
+    { title: 'Clinical (generic)', types: ['SCDC', 'SCD', 'GPCK', 'SCDF', 'SCDG', 'SCDFP', 'SCDGP'] },
+    { title: 'Ingredients and forms', types: ['IN', 'PIN', 'MIN', 'DF', 'DFG'] },
+    { title: 'Branded', types: ['BN', 'SBDC', 'SBD', 'BPCK', 'SBDF', 'SBDG', 'SBDFP'] },
+  ];
+  const LIST_CAP = 300;
+  let centre = null, turn = 0;   // turn: a slower, older answer never replaces a newer one
+
+  function renderRelated(view) {
+    const card = $('rn-concept');
+    clear(card);
+    card.hidden = false;
+    htmlEl('h3', '', view.concept.name, card);
+    const line = htmlEl('p', '', `${view.concept.tty} · RXCUI ${view.concept.rxcui} · ${STATUS[view.concept.suppress] || view.concept.suppress} · `, card);
+    const link = htmlEl('a', '', 'Open in NLM RxNav', line);
+    link.href = `https://mor.nlm.nih.gov/RxNav/search?searchBy=RXCUI&searchTerm=${view.concept.rxcui}`;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    if (window.RxTabs) {
+      line.appendChild(document.createTextNode(' · '));
+      const jump = htmlEl('a', '', 'Draw its path to the ingredient', line);
+      jump.href = '#';
+      jump.addEventListener('click', (event) => { event.preventDefault(); window.RxTabs.drawPath(view.concept); });
+    }
+    line.appendChild(document.createTextNode(' · '));
+    const down = htmlEl('a', '', 'See the knowledge graph ↓', line);
+    down.href = '#kg';
+    down.addEventListener('click', (event) => { event.preventDefault(); $('kg').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+
+    const grid = $('rn-grid');
+    clear(grid);
+    window.RxGraph.reset();
+    const byType = new Map(view.groups.map((group) => [group.tty, group]));
+    COLUMNS.forEach((column) => {
+      const holder = htmlEl('div', 'rxcol', undefined, grid);
+      htmlEl('h3', '', column.title, holder);
+      column.types.forEach((tty) => {
+        const group = byType.get(tty);
+        if (!group) return;
+        const box = htmlEl('section', 'rxbox', undefined, holder);
+        box.dataset.tty = tty;
+        const head = htmlEl('header', '', undefined, box);
+        head.style.setProperty('background', group.colour);
+        if (group.path !== undefined) head.title = group.path ? `RxNav default path: ${group.path.join(' → ')}` : 'RxNav defines no path to this term type from here';
+        htmlEl('span', '', `${tty} · ${group.short}`, head);
+        htmlEl('span', 'n', fmt(group.concepts.length), head);
+        if (group.concepts.length === 0) { htmlEl('div', 'none', 'none', box); return; }
+        const list = htmlEl('ul', '', undefined, box);
+        group.concepts.slice(0, LIST_CAP).forEach((concept) => {
+          const item = htmlEl('li', '', undefined, list);
+          window.RxGraph.tick(concept, item);
+          const button = htmlEl('button', concept.suppress !== 'N' ? 'gone' : '', concept.name, item);
+          button.type = 'button';
+          button.title = `${concept.tty} ${concept.rxcui}${concept.suppress !== 'N' ? ` (${STATUS[concept.suppress] || concept.suppress})` : ''}`;
+          if (concept.rxcui === view.concept.rxcui) button.setAttribute('aria-current', 'true');
+          button.addEventListener('click', () => loadRelated(concept.rxcui));
+        });
+        if (group.concepts.length > LIST_CAP) htmlEl('div', 'none', `and ${fmt(group.concepts.length - LIST_CAP)} more`, box);
+      });
+    });
+    window.RxGraph.show(view, loadRelated);
+  }
+
+  async function loadRelated(rxcui) {
+    const mine = ++turn;
+    centre = rxcui;
+    setStatus('rn-status', 'Loading related concepts…');
+    [...$('rn-matches').querySelectorAll('button')].forEach((button) => button.setAttribute('aria-pressed', String(Number(button.dataset.rxcui) === rxcui)));
+    try {
+      const view = await getJson(`/api/rxnav/related?rxcui=${rxcui}${$('rn-obsolete') && $('rn-obsolete').checked ? '&obsolete=1' : ''}`);
+      if (mine !== turn) return;
+      renderRelated(view);
+      const total = view.groups.reduce((sum, group) => sum + group.concepts.length, 0);
+      setStatus('rn-status', `${fmt(total)} related concepts, ${view.activeOnly ? 'active only, as RxNav shows them' : 'including obsolete and suppressed ones'}. Click any concept to centre on it.${view.links === undefined && !view.nav ? ` ${window.RxGraph.OLD}` : ''}`);
+    } catch (error) {
+      if (mine === turn) setStatus('rn-status', error.message, true);
+    }
+  }
+
+  function clearResult() { $('rn-concept').hidden = true; clear($('rn-grid')); window.RxGraph.empty(); }
+
+  async function search(text) {
+    const term = text.trim(), mine = ++turn;
+    if (!term) { setStatus('rn-status', 'Type a drug name or an RXCUI first.', true); return; }
+    setStatus('rn-status', 'Searching…');
+    clear($('rn-matches'));
+    try {
+      const found = await getJson(`/api/rxnav/search?q=${encodeURIComponent(term)}`);
+      if (mine !== turn) return;
+      if (found.concepts.length === 0) {
+        clearResult();
+        setStatus('rn-status', `Nothing in RxNorm matches "${found.query}".`);
+        return;
+      }
+      if (found.concepts.length > 1 || found.choose) {
+        found.concepts.forEach((concept) => {
+          const item = htmlEl('li', '', undefined, $('rn-matches'));
+          const button = htmlEl('button', '', `${concept.tty} · ${concept.name}`, item);
+          button.type = 'button';
+          button.dataset.rxcui = String(concept.rxcui);
+          htmlEl('span', 'id', String(concept.rxcui), button);
+          statusPill(button, concept.suppress);
+          button.addEventListener('click', () => loadRelated(concept.rxcui));
+        });
+      }
+      if (found.choose) { clearResult(); setStatus('rn-status', found.choose); return; }   // several fit: the person picks
+      await loadRelated(found.concepts[0].rxcui);
+    } catch (error) {
+      if (mine === turn) setStatus('rn-status', error.message, true);
+    }
+  }
+  $('rn-form').addEventListener('submit', (event) => { event.preventDefault(); search($('rn-q').value); });
+  if ($('rn-obsolete')) $('rn-obsolete').addEventListener('change', () => { if (centre) loadRelated(centre); });
+
+  window.RxNavTab = { search };
+}());
+</script></body></html>
