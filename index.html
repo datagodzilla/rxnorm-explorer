@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://rxnav.nlm.nih.gov; script-src 'sha256-JUpY90pu9pgNuDB9y+zkr5CDTQX1AW5u9kBPWxOZcF8='; style-src 'sha256-kljnlFMd8/zRIJAVu+9FCfVbe/iacOnfdf6s5++hMXU='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://rxnav.nlm.nih.gov; script-src 'sha256-LkIcvcJXqVjSzWUeZAj2puZV0nN4Uo2jtxGTG48r6XU='; style-src 'sha256-0N1QbxFyTLi5lxRcrc0FadBhwUJcBdIWLbF1nIJbxjY='; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="generator" content="rxnorm-explorer"><meta name="rxnorm-start" content="">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWQ1ZmFkIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzBmNzY2ZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YzNhZWQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE1IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPCEtLSBhIHRocmVlLXN0ZXAgcGF0aCBlbmRpbmcgYXQgdGhlIGluZ3JlZGllbnQsIGRyYXduIGFzIGEgc21hbGwgZ3JhcGggLS0+CiAgPHBhdGggZD0iTTEzIDUwIEwyNyA1MCBMNDEgNTAiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii41NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIxMyIgY3k9IjUwIiByPSI0LjUiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iLjgiLz4KICA8Y2lyY2xlIGN4PSIyNyIgY3k9IjUwIiByPSI0LjUiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iLjgiLz4KICA8Y2lyY2xlIGN4PSI0NSIgY3k9IjUwIiByPSI3IiBmaWxsPSIjZjRjNTQyIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPHRleHQgeD0iMzIiIHk9IjM1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSGVsdmV0aWNhIE5ldWUsIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSI4MDAiIGxldHRlci1zcGFjaW5nPSItMS41IiBmaWxsPSIjZmZmZmZmIj5SeDwvdGV4dD4KPC9zdmc+Cg==">
 <title>RxNorm Explorer: RxNav search</title><style>:root {
@@ -230,6 +230,8 @@ button.linklike:hover { background: none; color: var(--accent-ink); }
 .rxbox li button { flex: 1; min-width: 0; }
 .kg-tick { flex: none; width: 14px; height: 14px; margin: 7px 0 0 6px; accent-color: var(--accent); cursor: pointer; }
 .kg-tick:disabled { cursor: default; }
+.rxbox header .kg-tick { margin: 3px 0 0 -1px; }
+.rxbox header .kg-tick + span { flex: 1; }
 .rxbox.lit { border-color: var(--hot); box-shadow: 0 0 0 2px var(--hot); }
 .rxbox li.lit, .rxbox li.lit button { background: #fbe9e2; }
 .kg { margin-top: 26px; }
@@ -721,7 +723,7 @@ if (typeof module !== 'undefined') module.exports = ExplorerCore;
   // sel, over: what is clicked and pointed at.
   let live = false, wanted = new Set(), turn = 0, again = null;
   let start = null, found = new Map(), links = null, shown = new Set(), linked = new Set(), edges = [];
-  let types = new Map(), ticks = new Map(), picture = null, sel = null, over = null, zoom = null, centreOn = null, cut = [];
+  let types = new Map(), ticks = new Map(), boxes = [], picture = null, sel = null, over = null, zoom = null, centreOn = null, cut = [];
 
   const titled = (text) => text.replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
   const key = (edge) => `${edge.from} ${edge.type} ${edge.to}`;
@@ -743,7 +745,17 @@ if (typeof module !== 'undefined') module.exports = ExplorerCore;
     row.addEventListener('pointerleave', () => light(null));
     ticks.set(id, { box, row });
   }
-  const reset = () => { ticks = new Map(); };
+  // One tick in a box's heading, for everything in the box. The box may hold more than the list under it shows.
+  function tickBox(group, head) {
+    const ids = group.concepts.map((concept) => String(concept.rxcui)), n = ids.length, box = htmlEl('input', 'kg-tick');
+    box.type = 'checkbox'; box.title = n > C.LIMIT ? `This box has ${n} items, and the graph holds at most ${C.LIMIT}. Tick them one by one.` : 'Show the whole box in the graph';
+    box.setAttribute('aria-label', n === 1 ? `Show the 1 ${group.short} item in the graph` : `Show all ${n} ${group.short} items in the graph`);
+    box.addEventListener('change', () => { const next = new Set(wanted); ids.forEach((id) => (box.checked ? next.add(id) : next.delete(id))); change(next); });
+    head.prepend(box);
+    boxes.push({ box, ids });
+    return n > C.LIMIT;
+  }
+  const reset = () => { ticks = new Map(); boxes = []; };
 
   function show(view, onCentre) {
     const items = view.groups.flatMap((group) => group.concepts).map((concept) => ({ ...concept, rxcui: String(concept.rxcui) }));
@@ -758,11 +770,11 @@ if (typeof module !== 'undefined') module.exports = ExplorerCore;
     $('kg-title').textContent = `How ${view.concept.name} connects`;
     if (!drawable) {
       picture = null; clear($('kg-stage')); clear($('kg-key'));
-      ticks.forEach(({ box }) => { box.disabled = true; box.checked = false; });
+      [...ticks.values(), ...boxes].forEach(({ box }) => { box.disabled = true; box.checked = box.indeterminate = false; });
       say(view.links === undefined && !live ? OLD : start ? 'There are too many related concepts to draw. Centre on something more specific.' : 'There is nothing current to draw for this concept.');
       return;
     }
-    const note = found.size > C.LIMIT ? `There are ${found.size} concepts in the boxes, and the graph holds at most ${C.LIMIT}. It opens with just the basics: tick what you want to add.` : '';
+    const note = found.size > C.LIMIT ? `There are ${found.size} concepts in the boxes, and the graph holds at most ${C.LIMIT}. It opens with just the basics: tick items to add them, or a box’s heading to add the whole box.` : '';
     links = new C.Links(view.nav || null, found);
     if (live) { apply(new Set([start.rxcui])); change(C.opening(start, found), note); return; }
     found.forEach((_, id) => links.near.set(id, new Set()));
@@ -813,7 +825,14 @@ if (typeof module !== 'undefined') module.exports = ExplorerCore;
   }
   function sync() {
     ticks.forEach(({ box }, id) => { box.checked = wanted.has(id); box.disabled = id === start.rxcui; });
-    $('kg-count').textContent = `${wanted.size} of ${found.size} in the graph`;
+    boxes.forEach(({ box, ids }) => {
+      const n = ids.filter((id) => wanted.has(id)).length;
+      box.checked = n === ids.length; box.indeterminate = n > 0 && n < ids.length;
+      box.disabled = ids.length > C.LIMIT || (ids.length === 1 && ids[0] === start.rxcui);
+    });
+    const over = found.size > C.LIMIT;
+    $('kg-all').disabled = over;
+    $('kg-count').textContent = `${wanted.size} of ${found.size} in the graph${over ? `. It holds at most ${C.LIMIT}, so Show all is off.` : ''}`;
   }
   function addBetween() {
     const ids = cut;
@@ -972,7 +991,7 @@ if (typeof module !== 'undefined') module.exports = ExplorerCore;
   $('kg-between').addEventListener('click', addBetween);
   $('kg-centre').addEventListener('click', () => { if (sel && sel.n) centreOn(Number(sel.n)); });
 
-  window.RxGraph = { reset, tick, show, fit, empty, OLD };
+  window.RxGraph = { reset, tick, tickBox, show, fit, empty, OLD };
   empty();
 }());
 
@@ -1038,7 +1057,8 @@ if (typeof module !== 'undefined') module.exports = ExplorerCore;
         head.style.setProperty('background', group.colour);
         if (group.path !== undefined) head.title = group.path ? `RxNav default path: ${group.path.join(' → ')}` : 'RxNav defines no path to this term type from here';
         htmlEl('span', '', `${tty} · ${group.short}`, head);
-        htmlEl('span', 'n', fmt(group.concepts.length), head);
+        const total = htmlEl('span', 'n', fmt(group.concepts.length), head);
+        if (group.concepts.length && window.RxGraph.tickBox(group, head)) total.textContent += ' · tick one by one';
         if (group.concepts.length === 0) { htmlEl('div', 'none', 'none', box); return; }
         const list = htmlEl('ul', '', undefined, box);
         group.concepts.slice(0, LIST_CAP).forEach((concept) => {
