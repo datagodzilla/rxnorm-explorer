@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://rxnav.nlm.nih.gov; script-src 'sha256-LkIcvcJXqVjSzWUeZAj2puZV0nN4Uo2jtxGTG48r6XU='; style-src 'sha256-0N1QbxFyTLi5lxRcrc0FadBhwUJcBdIWLbF1nIJbxjY='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://rxnav.nlm.nih.gov; script-src 'sha256-VWebSW9VjxF5QCXLdWgWBW10eo0Zzc3FMvRzkILsNNg='; style-src 'sha256-0LyT91O0JP7p8rJDg9yxPbGAVtaV82PPLNeI9p1o5og='; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="generator" content="rxnorm-explorer"><meta name="rxnorm-start" content="">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWQ1ZmFkIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzBmNzY2ZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YzNhZWQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE1IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPCEtLSBhIHRocmVlLXN0ZXAgcGF0aCBlbmRpbmcgYXQgdGhlIGluZ3JlZGllbnQsIGRyYXduIGFzIGEgc21hbGwgZ3JhcGggLS0+CiAgPHBhdGggZD0iTTEzIDUwIEwyNyA1MCBMNDEgNTAiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii41NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIxMyIgY3k9IjUwIiByPSI0LjUiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iLjgiLz4KICA8Y2lyY2xlIGN4PSIyNyIgY3k9IjUwIiByPSI0LjUiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iLjgiLz4KICA8Y2lyY2xlIGN4PSI0NSIgY3k9IjUwIiByPSI3IiBmaWxsPSIjZjRjNTQyIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPHRleHQgeD0iMzIiIHk9IjM1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSGVsdmV0aWNhIE5ldWUsIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSI4MDAiIGxldHRlci1zcGFjaW5nPSItMS41IiBmaWxsPSIjZmZmZmZmIj5SeDwvdGV4dD4KPC9zdmc+Cg==">
 <title>RxNorm Explorer: RxNav search</title><style>:root {
@@ -135,7 +135,7 @@ button.small { padding: 4px 12px; font-size: 13px; }
 .rxcol > h3 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 .rxbox { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
 .rxbox header { display: flex; justify-content: space-between; gap: 8px; padding: 7px 11px; font-weight: 700; font-size: 13.5px; border-bottom: 1px solid var(--line); }
-.rxbox header span.n { font-weight: 400; color: #3d444d; }
+.rxbox header span.n { font-weight: 600; color: #14171a; }
 .rxbox ul { list-style: none; margin: 0; padding: 4px; max-height: 232px; overflow: auto; }
 .rxbox li button { width: 100%; margin: 0; padding: 4px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font-weight: 400; font-size: 13px; text-align: left; }
 .rxbox li button:hover { background: var(--accent-soft); }
@@ -330,7 +330,8 @@ main { max-width: 1500px; margin: 0 auto; }
 // No page code here, so it can be tested on its own. Every name, code and link comes from a RxNav reply.
 const ExplorerCore = (() => {
   const BASE = 'https://rxnav.nlm.nih.gov/REST';  // NLM says this address will change in early 2027
-  const PER_SECOND = 15, KEEP = 12 * 3600e3, LIMIT = 45, SAVED = 'rxnorm-explorer:';  // NLM allows 20 a second, and advises keeping replies 12 to 24 hours
+  const PER_SECOND = 15, KEEP = 12 * 3600e3, LIMIT = 45, WORDS = 200, SAVED = 'rxnorm-explorer:';  // LIMIT: the most that opens by itself. WORDS: the most lines that carry words.
+  // NLM allows 20 a second, and advises keeping replies 12 to 24 hours
   const RELATIONS = ['has_boss', 'consists_of', 'contains', 'has_dose_form', 'has_doseformgroup', 'form_of', 'has_ingredient', 'has_ingredients', 'isa',
     'has_part', 'has_precise_ingredient', 'quantified_form_of', 'reformulation_of', 'tradename_of'];
   const INVERSE = ['boss_of', 'constitutes', 'contained_in', 'dose_form_of', 'doseformgroup_of', 'has_form', 'ingredient_of', 'ingredients_of', 'inverse_isa',
@@ -462,6 +463,8 @@ const ExplorerCore = (() => {
 
     // Get every link between these items. If a call fails, it stops, and what was loaded stays.
     async load(ids, progress = () => {}) {
+      if (this.complete) return;
+      if (ids.length > LIMIT) { await this.everything(progress); return; }
       let done = 0, total = 0;
       const run = async jobs => { total += jobs.length; progress(done, total); const all = await Promise.allSettled(jobs.map(j => j().then(() => progress(++done, total)))); const bad = all.find(x => x.status === 'rejected'); if (bad) throw bad.reason; };
       await run(ids.filter(i => !this.leaf(i) && !this.near.has(i)).map(i => () => this._near(i)));
@@ -473,6 +476,34 @@ const ExplorerCore = (() => {
       const named = new Set(this.edges(ids).flatMap(e => [`${e.from} ${e.to}`, `${e.to} ${e.from}`])), rest = new Set();
       for (const a of ids) for (const b of ids) if (a !== b && !named.has(`${a} ${b}`) && (this.near.get(a)?.has(b) || this.near.get(b)?.has(a))) RELATIONS.forEach(r => rest.add(`${a} ${r}`));
       await ask(rest);
+    }
+
+    // Get every link between everything found, asking each relationship from whichever end has fewer items: metformin once, not its 32 forms one by one.
+    // It takes JOINS as the full list of what can link to what, where load() also asks about pairs JOINS leaves without a name.
+    // It stops at the first failure, or when progress says false, and then changes nothing here; replies already in are kept by RxNav's store.
+    async everything(progress = () => {}) {
+      const ids = [...this.found.keys()], of = {}, asks = new Set(), to = new Map();
+      for (const i of ids) (of[this.found.get(i).tty] ??= []).push(i);
+      RELATIONS.forEach((r, k) => (JOINS[r] || '').split(' ').forEach(pair => {
+        const [a, b] = pair.split('>'); if (!of[a] || !of[b]) return;
+        const other = !LEAVES.has(b) && of[b].length < of[a].length;
+        (other ? of[b] : of[a]).forEach(i => asks.add(`${i} ${other ? INVERSE[k] : r}`));
+      }));
+      for (const i of ids) for (const r of RELATIONS) to.set(`${i} ${r}`, new Set());
+      const todo = [...asks], total = todo.length;
+      let done = 0, stop = progress(0, total) === false;
+      const worker = async () => {
+        while (todo.length && !stop) {
+          const [i, r] = todo.shift().split(' '), k = INVERSE.indexOf(r);
+          try {
+            for (const x of items((await this.nav.get(`rxcui/${i}/related.json?rela=${r}`)).relatedGroup)) if (this.found.has(x.rxcui)) { if (k < 0) to.get(`${i} ${r}`).add(x.rxcui); else to.get(`${x.rxcui} ${RELATIONS[k]}`).add(i); }
+          } catch (e) { stop = true; throw e; }
+          if (progress(++done, total) === false) stop = true;
+        }
+      };
+      await Promise.all(Array.from({length: 30}, worker));
+      if (stop) return;
+      this.to = new Map([...to].map(([k, v]) => [k, [...v]])); this.complete = true;
     }
 
     edges(ids) {
@@ -602,10 +633,44 @@ const ExplorerCore = (() => {
       nodes: nodes.map((n, i) => ({...n, x: xs[col[i]], y: y[i], r: size[i], lines: labels[i]})), edges: edges.map((e, k) => ({...e, a: pairs[k][0], b: pairs[k][1], pts: paths[k]}))};
   }
 
+  // For long columns: each one becomes a block several circles wide, with its types together and in name order, so the picture fills a frame of this shape.
+  function grid(nodes, edges, shape = 2) {
+    const labels = nodes.map(n => lines(n.label, n.sub)), size = labels.map(ls => Math.max(36, Math.max(...ls.map(t => t.length)) * 3.4 + 7, ls.length * 9 + 6));
+    const CELL = 2 * Math.max(...size) + 22, GAP = 110, MARGIN = 40, kinds = Object.keys(BOXES), at = new Map(nodes.map((n, i) => [n.id, i]));
+    const blocks = [...new Set(nodes.map(n => n.column))].sort((a, b) => a - b).map(c => nodes.flatMap((n, i) => n.column === c ? [i] : []).sort((i, j) => kinds.indexOf(nodes[i].tty) - kinds.indexOf(nodes[j].tty) || i - j));
+    const measure = rows => {   // every second line of circles sits half a step lower, so fewer links run behind a circle
+      const wide = blocks.map(b => Math.ceil(b.length / rows)), high = Math.min(rows, Math.max(...blocks.map(b => b.length)));
+      return {rows, wide, w: wide.reduce((a, b) => a + b) * CELL + (blocks.length - 1) * GAP + 2 * MARGIN, h: (high + (wide.some(x => x > 1) ? .5 : 0)) * CELL + 2 * MARGIN};
+    };
+    const best = Array.from({length: Math.max(...blocks.map(b => b.length))}, (_, k) => measure(k + 1)).reduce((a, b) => Math.min(shape / b.w, 1 / b.h) > Math.min(shape / a.w, 1 / a.h) ? b : a);
+    const put = [];
+    let left = MARGIN;
+    blocks.forEach((b, c) => {
+      const rows = Math.ceil(b.length / best.wide[c]), top = (best.h - (rows + (best.wide[c] > 1 ? .5 : 0)) * CELL) / 2;
+      b.forEach((i, k) => { const x = Math.floor(k / rows); put[i] = [left + (x + .5) * CELL, top + (k % rows + .5 + (x % 2) / 2) * CELL]; });
+      left += best.wide[c] * CELL + GAP;
+    });
+    const twins = new Map(), pairs = edges.map(e => [at.get(e.from), at.get(e.to)]), twin = ([a, b]) => a < b ? `${a} ${b}` : `${b} ${a}`;
+    pairs.forEach((p, k) => twins.set(twin(p), [...(twins.get(twin(p)) || []), k]));
+    const paths = pairs.map((p, k) => {
+      const [[x0, y0], [x1, y1]] = [put[p[0]], put[p[1]]], group = twins.get(twin(p));
+      if (group.length === 1) return [[x0, y0], [x1, y1]];
+      const shift = (group.indexOf(k) - (group.length - 1) / 2) * 30 * (p[0] < p[1] ? 1 : -1), long = Math.hypot(x1 - x0, y1 - y0);
+      return [[x0, y0], [(x0 + x1) / 2 - (y1 - y0) / long * shift, (y0 + y1) / 2 + (x1 - x0) / long * shift], [x1, y1]];
+    });
+    return {w: best.w, h: best.h, nodes: nodes.map((n, i) => ({...n, x: put[i][0], y: put[i][1], r: size[i], lines: labels[i]})), edges: edges.map((e, k) => ({...e, a: pairs[k][0], b: pairs[k][1], pts: paths[k]}))};
+  }
+
+  // Columns while they are short enough to read, and the grid once they are not.
+  function arrange(nodes, edges, shape = 2) {
+    const many = nodes.length > LIMIT ? null : layout(nodes, edges), g = grid(nodes, edges, shape), fit = v => Math.min(shape / v.w, 1 / v.h);
+    return many && fit(many) * 1.4 > fit(g) ? many : g;
+  }
+
   // One smooth curve per link, and a place for its words that is clear of circles and earlier words where possible. Then the picture is moved so that
   // the space above and below is the same.
   function trace(g) {
-    const placed = [], N = g.nodes;
+    const placed = [], N = g.nodes, words = g.edges.length <= WORDS;
     const curve = e => {
       const p = e.pts.map(q => [...q]), n = p.length, cut = (a, b, d) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [a[0] + (b[0] - a[0]) / l * d, a[1] + (b[1] - a[1]) / l * d]; };
       [p[0], p[n - 1]] = [cut(p[0], p[1], N[e.a].r + 1), cut(p[n - 1], p[n - 2], N[e.b].r + 4)];
@@ -617,7 +682,7 @@ const ExplorerCore = (() => {
         const dots = Array.from({length: 9}, (_, k) => [mid[0] + dx / l * half * (k - 4) / 4, mid[1] + dy / l * half * (k - 4) / 4]);
         let turn = Math.atan2(dy, dx) * 180 / Math.PI;
         turn += turn > 90 ? -180 : turn < -90 ? 180 : 0;
-        const hits = dots.filter(([x, y]) => placed.some(o => Math.hypot(o[0] - x, o[1] - y) < 13) || N.some(o => Math.hypot(o.x - x, o.y - y) < o.r + 3)).length;
+        const hits = !words ? 0 : dots.filter(([x, y]) => placed.some(o => Math.hypot(o[0] - x, o[1] - y) < 13) || N.some(o => Math.hypot(o.x - x, o.y - y) < o.r + 3)).length;
         if (!best || hits < best.hits) best = {hits, mid, turn, dots};
         if (!hits) break;
       }
@@ -631,10 +696,10 @@ const ExplorerCore = (() => {
     g.edges.forEach(e => e.pts.forEach(q => { q[1] -= up; }));
     placed.length = 0;
     drawn = g.edges.map(curve);
-    return {w: g.w, h: Math.max(...ys) - from + 80, nodes: N, edges: drawn};
+    return {w: g.w, h: Math.max(...ys) - from + 80, words, nodes: N, edges: drawn};
   }
 
-  return {lines, layout, trace, BASE, LIMIT, RELATIONS, INVERSE, BOXES, SHOWN_IN, LEAVES, Stop, RxNav, find, details, family, basics, opening, Links, reached};
+  return {lines, layout, grid, arrange, trace, BASE, LIMIT, RELATIONS, INVERSE, BOXES, SHOWN_IN, LEAVES, Stop, RxNav, find, details, family, basics, opening, Links, reached};
 })();
 if (typeof module !== 'undefined') module.exports = ExplorerCore;
 
@@ -748,12 +813,11 @@ if (typeof module !== 'undefined') module.exports = ExplorerCore;
   // One tick in a box's heading, for everything in the box. The box may hold more than the list under it shows.
   function tickBox(group, head) {
     const ids = group.concepts.map((concept) => String(concept.rxcui)), n = ids.length, box = htmlEl('input', 'kg-tick');
-    box.type = 'checkbox'; box.title = n > C.LIMIT ? `This box has ${n} items, and the graph holds at most ${C.LIMIT}. Tick them one by one.` : 'Show the whole box in the graph';
+    box.type = 'checkbox'; box.title = 'Show the whole box in the graph';
     box.setAttribute('aria-label', n === 1 ? `Show the 1 ${group.short} item in the graph` : `Show all ${n} ${group.short} items in the graph`);
     box.addEventListener('change', () => { const next = new Set(wanted); ids.forEach((id) => (box.checked ? next.add(id) : next.delete(id))); change(next); });
     head.prepend(box);
     boxes.push({ box, ids });
-    return n > C.LIMIT;
   }
   const reset = () => { ticks = new Map(); boxes = []; };
 
@@ -774,7 +838,7 @@ if (typeof module !== 'undefined') module.exports = ExplorerCore;
       say(view.links === undefined && !live ? OLD : start ? 'There are too many related concepts to draw. Centre on something more specific.' : 'There is nothing current to draw for this concept.');
       return;
     }
-    const note = found.size > C.LIMIT ? `There are ${found.size} concepts in the boxes, and the graph holds at most ${C.LIMIT}. It opens with just the basics: tick items to add them, or a box’s heading to add the whole box.` : '';
+    const note = found.size > C.LIMIT ? `There are ${found.size} concepts in the boxes, too many to open at once. It opens with just the basics: tick items to add them, or a box’s heading to add the whole box. Show all adds everything${live ? ', and can take a minute the first time' : ''}.` : '';
     links = new C.Links(view.nav || null, found);
     if (live) { apply(new Set([start.rxcui])); change(C.opening(start, found), note); return; }
     found.forEach((_, id) => links.near.set(id, new Set()));
@@ -798,11 +862,10 @@ if (typeof module !== 'undefined') module.exports = ExplorerCore;
 
   function change(ids, note = '') {
     const next = new Set(ids).add(start.rxcui);
-    if (next.size > C.LIMIT) { sync(); say(`That would make ${next.size} circles, and the graph holds at most ${C.LIMIT}. Untick something first, or add fewer.`); return; }
     if (!live) { apply(next, note); return; }
     wanted = next; sync();
     job(async (current) => {
-      await links.load([...found.keys()].filter((id) => next.has(id)), (n, of) => { if (current() && of) say(`Loading links: ${n} of ${of}…`); });
+      await links.load([...found.keys()].filter((id) => next.has(id)), (n, of) => { if (current() && of) say(`Loading links: ${n} of ${of}…`); return current(); });
       if (current()) apply(next, note);
     }, () => change(next, note));
   }
@@ -828,11 +891,9 @@ if (typeof module !== 'undefined') module.exports = ExplorerCore;
     boxes.forEach(({ box, ids }) => {
       const n = ids.filter((id) => wanted.has(id)).length;
       box.checked = n === ids.length; box.indeterminate = n > 0 && n < ids.length;
-      box.disabled = ids.length > C.LIMIT || (ids.length === 1 && ids[0] === start.rxcui);
+      box.disabled = ids.length === 1 && ids[0] === start.rxcui;
     });
-    const over = found.size > C.LIMIT;
-    $('kg-all').disabled = over;
-    $('kg-count').textContent = `${wanted.size} of ${found.size} in the graph${over ? `. It holds at most ${C.LIMIT}, so Show all is off.` : ''}`;
+    $('kg-count').textContent = `${wanted.size} of ${found.size} in the graph`;
   }
   function addBetween() {
     const ids = cut;
@@ -847,7 +908,7 @@ if (typeof module !== 'undefined') module.exports = ExplorerCore;
   // ---------------------------------------------------------------- the picture
   function draw() {
     const stage = $('kg-stage'), ids = [...shown];
-    picture = C.trace(C.layout(ids.map((id) => { const item = found.get(id); return { id, tty: item.tty, label: item.name, sub: `${item.tty} ${id}`, column: C.BOXES[item.tty][2] }; }), edges));
+    picture = C.trace(C.arrange(ids.map((id) => { const item = found.get(id); return { id, tty: item.tty, label: item.name, sub: `${item.tty} ${id}`, column: C.BOXES[item.tty][2] }; }), edges, stage.clientWidth / stage.clientHeight || 2));
     clear(stage);
     const pad = htmlEl('div', 'kg-pad', undefined, stage);
     const svg = svgEl('svg', { viewBox: `0 0 ${picture.w} ${picture.h}`, role: 'group', 'aria-label': `What RxNorm links to ${start.name}` }, pad);
@@ -861,13 +922,13 @@ if (typeof module !== 'undefined') module.exports = ExplorerCore;
       svgEl('path', { class: 'grab', d: edge.d }, group);
       svgEl('path', { class: 'line', d: edge.d, 'marker-end': 'url(#kg-plain)' }, group);
     });
+    if (picture.words) picture.edges.forEach((edge) => svgEl('text', { class: 'kg-word', 'data-w': key(edge), x: edge.mid[0], y: edge.mid[1], dy: -3.6, transform: `rotate(${edge.turn} ${edge.mid[0]} ${edge.mid[1]})` }, svg, edge.type));
     picture.nodes.forEach((node) => {
       const kind = `${node.id === start.rxcui ? ' start' : ''}${node.tty === 'IN' ? ' target' : ''}${linked.has(node.id) ? '' : ' loose'}`;
       const group = svgEl('g', { class: `kg-node${kind}`, 'data-n': node.id, tabindex: 0, role: 'button', 'aria-label': `${node.label}. ${about(node.id)}` }, svg);
       svgEl('circle', { cx: node.x, cy: node.y, r: node.r, fill: types.get(node.tty).colour }, group);
       node.lines.forEach((line, i) => svgEl('text', { class: i === node.lines.length - 1 ? 'code' : 'name', x: node.x, y: node.y + (i - (node.lines.length - 1) / 2) * 13 + 4 }, group, line));
     });
-    picture.edges.forEach((edge) => svgEl('text', { class: 'kg-word', 'data-w': key(edge), x: edge.mid[0], y: edge.mid[1], dy: -3.6, transform: `rotate(${edge.turn} ${edge.mid[0]} ${edge.mid[1]})` }, svg, edge.type));
     svgEl('text', { id: 'kg-big', class: 'kg-big' }, svg);   // last, so it lies on top
 
     const chips = $('kg-key');
@@ -911,7 +972,7 @@ if (typeof module !== 'undefined') module.exports = ExplorerCore;
     all('#kg-key button').forEach((o) => { o.classList.toggle('lit', lit.has(o.dataset.k)); o.setAttribute('aria-pressed', String(Boolean(sel && sel.k === o.dataset.k))); });
     all('#rn-grid .rxbox').forEach((o) => o.classList.toggle('lit', lit.has(o.dataset.tty)));
     ticks.forEach(({ row }, id) => row.classList.toggle('lit', pointed.includes(id) || Boolean(sel && !sel.k && chosen.has(id))));
-    $('kg-explain-text').textContent = !sel ? 'Point at a circle or a line to see what it is. Click it to highlight its links.'
+    $('kg-explain-text').textContent = !sel ? `Point at a circle or a line to see what it is. Click it to highlight its links.${picture.words ? '' : ' With this many lines, a line’s words show only when you point at it.'}`
       : sel.n ? `${found.get(sel.n).name}. ${about(sel.n)}`
         : sel.e ? `${sentence(edges.find((edge) => key(edge) === sel.e))}.`
           : `${sel.k}, ${titled(types.get(sel.k).short)}: ${[...chosen].map((id) => found.get(id).name).join('; ') || 'none in the graph'}.`;
@@ -1057,8 +1118,8 @@ if (typeof module !== 'undefined') module.exports = ExplorerCore;
         head.style.setProperty('background', group.colour);
         if (group.path !== undefined) head.title = group.path ? `RxNav default path: ${group.path.join(' → ')}` : 'RxNav defines no path to this term type from here';
         htmlEl('span', '', `${tty} · ${group.short}`, head);
-        const total = htmlEl('span', 'n', fmt(group.concepts.length), head);
-        if (group.concepts.length && window.RxGraph.tickBox(group, head)) total.textContent += ' · tick one by one';
+        htmlEl('span', 'n', fmt(group.concepts.length), head);
+        if (group.concepts.length) window.RxGraph.tickBox(group, head);
         if (group.concepts.length === 0) { htmlEl('div', 'none', 'none', box); return; }
         const list = htmlEl('ul', '', undefined, box);
         group.concepts.slice(0, LIST_CAP).forEach((concept) => {
